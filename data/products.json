@@ -1,24 +1,87 @@
 [
   {
-    "slug": "chuot-khong-day-silent-hoc-thu-vien",
-    "category": "Góc học tập",
-    "title": "Top Chuột Không Dây Silent Học Thư Viện Dưới 200k",
-    "summary": "Bấm êm không tiếng ồn, pin trâu, gọn nhẹ bỏ balo đi học ĐH cả ngày không sợ làm phiền bạn cùng bàn.",
-    "price_range": "129.000đ – 249.000đ",
-    "badge": "Bán chạy nhất",
+    "slug": "o-cam-dien-da-nang-usb-type-c-phong-tro",
+    "category": "Phòng trọ",
+    "title": "Ổ Cắm Điện Đa Năng Có Cổng USB & Type-C Cho Bàn Học Phòng Trọ",
+    "summary": "Gom gọn dây nguồn laptop, đèn bàn và điện thoại chỉ vào một ổ cắm có cổng sạc USB-A/Type-C và công tắc ngắt quá tải 2500W.",
+    "price_range": "139.000đ – 249.000đ",
+    "price_num": 139000,
+    "score": 9.0,
+    "best_for": "Bàn học phòng trọ nhiều dây sạc rối",
+    "badge": "Mới cập nhật",
+    "image": "assets/images/o-cam-dien-da-nang-usb-type-c-phong-tro.webp",
+    "youtube_url": "https://youtube.com/shorts/HNBYAbQ7-So",
     "pros": [
-      "Nút bấm Silent giảm hơn 90% tiếng click",
-      "Kết nối kép Bluetooth + USB Receiver tiện đổi máy",
-      "Trọng lượng nhẹ, vừa tay sinh viên"
+      "Tích hợp sẵn cổng sạc USB-A và Type-C, bớt ngay 2–3 củ sạc rườm rà",
+      "Công suất chịu tải 2500W kèm công tắc tổng chống quá tải an toàn phòng trọ",
+      "Dây nối dài 2m–3m thoải mái kéo lên bàn học hoặc giường tầng"
     ],
     "cons": [
-      "Không phù hợp chơi game FPS nặng",
-      "Dòng giá rẻ dùng pin AA thay vì sạc Type-C"
+      "Tránh các loại ổ trôi nổi giá quá rẻ dưới 80k dễ lỏng chân cắm và nóng dây",
+      "Nên kiểm tra công suất cổng Type-C (chọn loại từ 18W–20W trở lên)"
+    ],
+    "specs": {
+      "Công suất chịu tải": "2500W (10A - 250V)",
+      "Cổng sạc tích hợp": "USB-A + USB Type-C sạc nhanh 18W–20W",
+      "Chiều dài dây": "2m – 3m lõi đồng chống cháy"
+    },
+    "raw_shopee_url": "https://shopee.vn/search?keyword=o+cam+dien+da+nang+type+c",
+    "affiliate_url": ""
+  },
+  {
+    "slug": "gia-do-laptop-nhom-tan-nhiet",
+    "category": "Laptop & Code",
+    "title": "Giá Đỡ Laptop Nhôm Gấp Gọn Chống Đau Cổ Vai Gáy",
+    "summary": "Nâng màn hình laptop ngang tầm mắt khi làm đồ án hay gõ code nhiều giờ, mặt đế thoáng giúp máy tản nhiệt tốt hơn.",
+    "price_range": "95.000đ – 220.000đ",
+    "price_num": 95000,
+    "score": 9.1,
+    "best_for": "Ngồi code và gõ báo cáo trên 3 tiếng/ngày",
+    "badge": "Điểm cao nhất",
+    "image": "assets/images/gia-do-laptop-nhom-tan-nhiet.webp",
+    "youtube_url": "",
+    "pros": [
+      "Hợp kim nhôm cứng cáp, khe thoáng tản nhiệt thụ động rất hiệu quả",
+      "Gấp gọn bỏ vừa túi chống sốc mang lên thư viện hoặc quán cà phê",
+      "6–7 nấc chỉnh độ cao giúp giữ thẳng cổ, đỡ mỏi vai gáy rõ rệt"
+    ],
+    "cons": [
+      "Nên dùng kèm bàn phím rời nếu nâng ở nấc cao nhất",
+      "Các bản nhôm quá mỏng dưới 70k dễ bị rung nhẹ khi tì tay gõ mạnh"
+    ],
+    "specs": {
+      "Chất liệu": "Hợp kim nhôm + đệm silicone chống trượt",
+      "Tải trọng": "Lên tới 10–15kg",
+      "Tương thích": "Laptop 11 – 17 inch"
+    },
+    "raw_shopee_url": "https://shopee.vn/search?keyword=gia+do+laptop+nhom",
+    "affiliate_url": ""
+  },
+  {
+    "slug": "chuot-khong-day-silent-hoc-thu-vien",
+    "category": "Góc học tập",
+    "title": "Chuột Không Dây Silent Học Thư Viện Dưới 200k",
+    "summary": "Nút bấm êm gần như không phát ra tiếng click, kết nối kép Bluetooth và USB tiện mang ra thư viện hoặc phòng tự học yên tĩnh.",
+    "price_range": "129.000đ – 249.000đ",
+    "price_num": 129000,
+    "score": 8.9,
+    "best_for": "Hay mang laptop lên thư viện và phòng tự học",
+    "badge": "Phổ biến nhất",
+    "image": "assets/images/chuot-khong-day-silent-hoc-thu-vien.webp",
+    "youtube_url": "",
+    "pros": [
+      "Switch Silent giảm hơn 90% tiếng click, không làm phiền người ngồi cạnh",
+      "Kết nối kép Bluetooth + đầu thu USB 2.4GHz tiện chuyển qua lại giữa các máy",
+      "Trọng lượng nhẹ, form ôm tay dễ làm quen"
+    ],
+    "cons": [
+      "Không phù hợp chơi game FPS cần độ phản hồi cực nhanh",
+      "Đa số mẫu giá mềm dùng pin AA rời thay vì pin sạc Type-C"
     ],
     "specs": {
       "Kết nối": "2.4GHz + Bluetooth 5.1",
       "Độ nhạy DPI": "800 / 1200 / 1600 DPI",
-      "Độ ồn": "Silent < 30dB"
+      "Độ ồn": "Silent dưới 30dB"
     },
     "raw_shopee_url": "https://shopee.vn/search?keyword=chuot+khong+day+silent",
     "affiliate_url": ""
@@ -27,17 +90,22 @@
     "slug": "den-kep-ban-chong-can-hoc-khuya",
     "category": "Phòng trọ",
     "title": "Đèn Kẹp Bàn Chống Cận Học Khuya Cho Phòng Trọ Nhỏ",
-    "summary": "Tiết kiệm diện tích bàn học trọ, ánh sáng 3 chế độ chống nhấp nháy giúp ôn thi khuya không mỏi mắt.",
+    "summary": "Kẹp thẳng vào cạnh bàn nên không tốn chỗ đặt laptop, ánh sáng dịu ổn định giúp đọc giáo trình buổi tối đỡ mỏi mắt.",
     "price_range": "89.000đ – 199.000đ",
-    "badge": "Tiết kiệm diện tích",
+    "price_num": 89000,
+    "score": 8.7,
+    "best_for": "Bàn học trọ nhỏ hẹp dưới 80cm",
+    "badge": "Tiết kiệm chỗ",
+    "image": "assets/images/den-kep-ban-chong-can-hoc-khuya.webp",
+    "youtube_url": "",
     "pros": [
-      "Kẹp cạnh bàn gọn gàng, không chiếm chỗ đặt laptop",
-      "3 tông màu sáng (trắng, trung tính, vàng ấm) dịu mắt",
-      "Cắm nguồn USB vào laptop hoặc sạc dự phòng khi mất điện"
+      "Kẹp cạnh bàn chắc chắn, giải phóng toàn bộ mặt bàn cho sách vở và máy tính",
+      "3 chế độ màu sáng (trắng, trung tính, vàng ấm) chỉnh được nhiều mức độ sáng",
+      "Dùng nguồn USB cắm thẳng vào củ sạc hoặc sạc dự phòng khi phòng trọ mất điện"
     ],
     "cons": [
-      "Cần chọn loại thân thép chắc chắn để không bị rủ đầu đèn",
-      "Nên tránh loại quá rẻ dưới 50k dễ bị nhấp nháy PWM"
+      "Cần chọn loại cổ ngỗng hợp kim cứng để không bị rủ đầu đèn sau vài tháng",
+      "Nên tránh các mẫu quá rẻ dưới 60k dễ bị nhấp nháy ánh sáng gây mỏi mắt"
     ],
     "specs": {
       "Nhiệt độ màu": "3000K – 6500K",
@@ -48,75 +116,32 @@
     "affiliate_url": ""
   },
   {
-    "slug": "gia-do-laptop-nhom-tan-nhiet",
-    "category": "Laptop & Code",
-    "title": "Giá Đỡ Laptop Nhôm Gấp Gọn Chống Đau Cổ Vai Gáy",
-    "summary": "Nâng màn hình laptop ngang tầm mắt khi code/viết báo cáo, khe hở lớn giúp máy tản nhiệt mát hơn hẳn.",
-    "price_range": "95.000đ – 220.000đ",
-    "badge": "Dân IT khuyên dùng",
-    "pros": [
-      "Hợp kim nhôm cứng cáp, tản nhiệt thụ động tốt",
-      "Gấp gọn bỏ vừa túi chống sốc mang lên giảng đường",
-      "6–7 nấc chỉnh độ cao chống gù lưng, mỏi cổ"
-    ],
-    "cons": [
-      "Nên dùng kèm bàn phím rời nếu nâng ở nấc cao nhất",
-      "Các bản nhôm mỏng quá nhẹ có thể hơi rung khi gõ mạnh"
-    ],
-    "specs": {
-      "Chất liệu": "Hợp kim nhôm + đệm silicone",
-      "Tải trọng": "Lên tới 10–15kg",
-      "Tương thích": "Laptop 11 – 17 inch"
-    },
-    "raw_shopee_url": "https://shopee.vn/search?keyword=gia+do+laptop+nhom",
-    "affiliate_url": ""
-  },
-  {
     "slug": "tai-nghe-chong-on-hoc-tieng-anh",
     "category": "Ngoại ngữ",
     "title": "Tai Nghe Bluetooth Chống Ồn Học IELTS & Nghe Giảng Dưới 400k",
-    "summary": "Lọc tạp âm phòng trọ/xe buýt, giọng nói trong trẻo giúp luyện nghe Tiếng Anh hoặc xem bài giảng online tập trung.",
+    "summary": "Giảm tạp âm xe buýt và phòng trọ ồn, dải giọng nói rõ ràng giúp luyện nghe tiếng Anh và học nhóm online tập trung hơn.",
     "price_range": "249.000đ – 399.000đ",
-    "badge": "Đáng tiền nhất",
+    "price_num": 249000,
+    "score": 8.6,
+    "best_for": "Luyện nghe tiếng Anh và đi xe buýt mỗi ngày",
+    "badge": "Đáng cân nhắc",
+    "image": "assets/images/tai-nghe-chong-on-hoc-tieng-anh.webp",
+    "youtube_url": "",
     "pros": [
-      "Âm thanh cân bằng, giọng nói (Vocal) rõ để nghe chép chính tả",
-      "Pin liên tục 6–8 tiếng kèm hộp sạc dùng cả tuần",
-      "Có micro lọc ồn gọi nhóm làm bài tập lớn"
+      "Âm thanh cân bằng, giọng nói (Vocal) tách bạch để nghe chép chính tả",
+      "Pin nghe liên tục 6–8 tiếng, kèm hộp sạc đủ dùng cả tuần đi học",
+      "Micro đàm thoại ổn để họp nhóm làm bài tập lớn"
     ],
     "cons": [
-      "Chống ồn chủ động (ANC) ở tầm giá dưới 400k ở mức khá",
-      "Không phù hợp nghe bass quá mạnh"
+      "Chống ồn chủ động (ANC) ở tầm giá dưới 400k chỉ lọc tốt tiếng ù nền đều",
+      "Chất âm thiên nhẹ và rõ lời, không hợp bạn thích bass thật mạnh"
     ],
     "specs": {
-      "Bluetooth": "5.3 ổn định ít trễ",
-      "Thời lượng pin": "24 – 30 giờ kèm hộp",
-      "Chuẩn kháng nước": "IPX4/IPX5 đi mưa nhẹ"
+      "Bluetooth": "5.3 kết nối ổn định",
+      "Thời lượng pin": "24 – 30 giờ kèm hộp sạc",
+      "Kháng nước": "IPX4 / IPX5 đi mưa nhẹ"
     },
     "raw_shopee_url": "https://shopee.vn/search?keyword=tai+nghe+bluetooth+chong+on",
-    "affiliate_url": ""
-  },
-  {
-    "slug": "o-cam-dien-da-nang-usb-type-c-phong-tro",
-    "category": "Phòng trọ",
-    "title": "Ổ Cắm Điện Đa Năng Có Cổng USB & Type-C Cho Bàn Học Phòng Trọ",
-    "summary": "Gọn gàng bàn học chỉ với 1 ổ cắm tích hợp cổng sạc nhanh USB/Type-C 18W–20W, công tắc tổng chống quá tải 2500W, dây dài 2m–3m tiện lợi.",
-    "price_range": "139.000đ – 249.000đ",
-    "badge": "Tập #1 Mới Nhất",
-    "pros": [
-      "Tích hợp sẵn cổng sạc nhanh USB-A và Type-C, bớt ngay 2–3 củ sạc rườm rà",
-      "Công suất chịu tải 2500W kèm công tắc ngắt quá tải an toàn phòng trọ",
-      "Dây nối dài 2m–3m thoải mái kéo lên bàn học hoặc giường tầng"
-    ],
-    "cons": [
-      "Tránh các loại ổ trôi nổi giá quá rẻ dưới 80k dễ lỏng chân cắm và nóng dây",
-      "Cần kiểm tra công suất cổng Type-C (nên chọn loại 18W–20W trở lên)"
-    ],
-    "specs": {
-      "Công suất chịu tải": "2500W (10A - 250V)",
-      "Cổng sạc tích hợp": "USB-A + USB Type-C sạc nhanh 18W–20W",
-      "Chiều dài dây": "2m – 3m lõi đồng chống cháy"
-    },
-    "raw_shopee_url": "https://shopee.vn/search?keyword=o+cam+dien+da+nang+type+c",
     "affiliate_url": ""
   }
 ]

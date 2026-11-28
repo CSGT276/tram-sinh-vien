@@ -3,78 +3,244 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trạm Sinh Viên — Công Cụ Tính Điểm, Chia Tiền Trọ &amp; Đồ Setup Giá Mềm</title>
-  <meta name="description" content="Công cụ miễn phí cho sinh viên: tính điểm thi cuối kỳ cần đạt, chia tiền phòng trọ điện nước nhanh và so sánh đồ dùng học tập giá rẻ đáng mua.">
+  <title>Trạm Sinh Viên — Công Cụ Tính GPA, Chia Tiền Trọ &amp; Đánh Giá Đồ Giá Mềm</title>
+  <meta name="description" content="Công cụ tính điểm cuối kỳ, tính GPA học kỳ nhiều môn, chia tiền phòng trọ gửi Zalo và đánh giá đồ dùng học tập phòng trọ giá sinh viên.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem("tsv_theme");
+      if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="./index.html">Trạm<span>SinhViên</span></a>
-      <nav class="nav-links">
-        <a href="#tools">Công cụ miễn phí</a>
-        <a href="#gear">Đồ chuẩn giá mềm</a>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-wrap" href="./index.html">
+        <span class="brand-mark">TS</span>
+        <span>Trạm Sinh Viên</span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#cong-cu">Tính điểm &amp; Tiền trọ</a>
+        <a href="#bang-so-sanh">So sánh nhanh</a>
+        <a href="#danh-gia">Bài đánh giá</a>
       </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Đổi chế độ sáng tối">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span id="theme-label">Giao diện tối</span>
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Công cụ hữu ích mỗi ngày &amp; Gợi ý đồ học tập giá sinh viên</h1>
-      <p>Tổng hợp các tiện ích chạy ngay trên trình duyệt không quảng cáo rác, kèm bảng đánh giá đồ dùng học tập, phòng trọ thực tế giúp tiết kiệm chi phí cuối tháng.</p>
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-kicker">Sổ tay sinh viên đại học &amp; phòng trọ</span>
+          <h1 class="hero-title">Tính nhanh điểm qua môn, chia tiền trọ và chọn đồ học tập đáng tiền.</h1>
+          <p class="hero-lead">Toàn bộ công cụ chạy trực tiếp trên trình duyệt và tự lưu kết quả trên máy của bạn. Các món đồ gợi ý đều đi kèm cả điểm cộng lẫn nhược điểm trước khi bạn quyết định mua.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#cong-cu">Mở công cụ tính toán</a>
+            <a class="btn btn-outline" href="#danh-gia">Xem 5 bài đánh giá</a>
+          </div>
+        </div>
+
+        <aside id="featured-slot" class="featured-pick" aria-label="Đánh giá mới nhất">
+          <div class="featured-media">
+            <img src="./assets/images/o-cam-dien-da-nang-usb-type-c-phong-tro.webp" alt="Ổ cắm điện đa năng có cổng USB và Type-C đặt gọn trên bàn học phòng trọ">
+          </div>
+          <div class="featured-body">
+            <div class="featured-meta">
+              <span>Đánh giá mới nhất</span>
+              <span class="num">9.0 / 10 điểm</span>
+            </div>
+            <h2>Ổ Cắm Điện Đa Năng Có Cổng USB &amp; Type-C Cho Bàn Học Phòng Trọ</h2>
+            <p>Gom dây sạc laptop, đèn bàn và điện thoại về một ổ cắm chịu tải 2500W, khoảng 139.000đ – 249.000đ.</p>
+            <div class="card-actions">
+              <a class="btn btn-outline btn-sm" href="./p/o-cam-dien-da-nang-usb-type-c-phong-tro.html">Đọc đánh giá chi tiết</a>
+              <a class="btn btn-buy btn-sm" href="https://youtube.com/shorts/HNBYAbQ7-So" target="_blank" rel="noopener">Xem video 30s</a>
+            </div>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <h2 id="tools" class="section-title">1. Tiện ích tính nhanh cho sinh viên</h2>
-    <section class="grid-2">
-      <div class="card">
-        <span class="badge">Học tập</span>
-        <h3>Tính điểm thi cuối kỳ cần đạt</h3>
-        <div class="form-row">
-          <label>Chuyên cần (hệ 10)<input id="score-cc" type="number" step="0.1" value="9"></label>
-          <label>% Chuyên cần<input id="w-cc" type="number" value="10"></label>
+    <section id="cong-cu" class="section-block">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Bộ công cụ dùng hàng ngày</h2>
+            <p>Tính điểm thi cần đạt theo 4 mốc D/C/B/A, quy đổi GPA hệ 4 nhiều môn và chia tiền phòng trọ gửi thẳng vào nhóm Zalo.</p>
+          </div>
         </div>
-        <div class="form-row">
-          <label>Giữa kỳ (hệ 10)<input id="score-gk" type="number" step="0.1" value="6.5"></label>
-          <label>% Giữa kỳ<input id="w-gk" type="number" value="30"></label>
+
+        <div class="workbench-grid">
+          <!-- Công cụ 1: Điểm thi & GPA -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Tính điểm cuối kỳ &amp; GPA học kỳ</h3>
+                <p>Dữ liệu môn học tự động lưu trên trình duyệt của bạn.</p>
+              </div>
+            </div>
+
+            <div class="tab-strip" role="tablist">
+              <button class="tab-btn active" type="button" data-grade-tab="target">Điểm cần thi cuối kỳ</button>
+              <button class="tab-btn" type="button" data-grade-tab="gpa">Tính GPA nhiều môn</button>
+            </div>
+
+            <div id="panel-target">
+              <div class="preset-row" aria-label="Chọn nhanh tỷ lệ điểm">
+                <button class="preset-btn active" type="button" data-wcc="10" data-wgk="30">Hệ 10 - 30 - 60</button>
+                <button class="preset-btn" type="button" data-wcc="10" data-wgk="20">Hệ 10 - 20 - 70</button>
+                <button class="preset-btn" type="button" data-wcc="20" data-wgk="20">Hệ 20 - 20 - 60</button>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="score-cc">Điểm chuyên cần (hệ 10)</label>
+                  <input id="score-cc" class="num" type="number" min="0" max="10" step="0.1" value="9">
+                </div>
+                <div class="field">
+                  <label for="w-cc">Trọng số chuyên cần (%)</label>
+                  <input id="w-cc" class="num" type="number" min="0" max="50" value="10">
+                </div>
+                <div class="field">
+                  <label for="score-gk">Điểm giữa kỳ (hệ 10)</label>
+                  <input id="score-gk" class="num" type="number" min="0" max="10" step="0.1" value="6.5">
+                </div>
+                <div class="field">
+                  <label for="w-gk">Trọng số giữa kỳ (%)</label>
+                  <input id="w-gk" class="num" type="number" min="0" max="60" value="30">
+                </div>
+              </div>
+
+              <div class="summary-bar">
+                <span style="font-size:0.88rem;color:var(--text-secondary);">Điểm thi cuối kỳ cần đạt (<strong id="w-ck-label" class="num">60%</strong> trọng số):</span>
+              </div>
+
+              <div id="grade-targets-grid" class="grade-targets"></div>
+            </div>
+
+            <div id="panel-gpa" class="hidden">
+              <div id="gpa-rows" class="gpa-list"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="btn-add-course" class="btn btn-outline btn-sm" type="button">Thêm môn học</button>
+                <button id="btn-reset-courses" class="btn btn-outline btn-sm" type="button">Khôi phục mẫu</button>
+              </div>
+              <div id="gpa-summary" class="summary-bar"></div>
+            </div>
+          </div>
+
+          <!-- Công cụ 2: Chia tiền phòng trọ -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3>Chia tiền phòng trọ &amp; công tơ điện</h3>
+                <p>Nhập chỉ số điện đầu – cuối để tự tính số điện và xuất phiếu báo.</p>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="room-rent">Tiền phòng (đ)</label>
+                <input id="room-rent" class="num" type="number" min="0" step="50000" value="3200000">
+              </div>
+              <div class="field">
+                <label for="room-people">Số người chia</label>
+                <input id="room-people" class="num" type="number" min="1" max="20" value="2">
+              </div>
+              <div class="field">
+                <label for="elec-old">Số điện tháng trước (kWh)</label>
+                <input id="elec-old" class="num" type="number" min="0" value="1240">
+              </div>
+              <div class="field">
+                <label for="elec-new">Số điện tháng này (kWh)</label>
+                <input id="elec-new" class="num" type="number" min="0" value="1355">
+              </div>
+              <div class="field">
+                <label for="elec-price">Đơn giá điện (đ/số)</label>
+                <input id="elec-price" class="num" type="number" min="0" step="100" value="3800">
+              </div>
+              <div class="field">
+                <label for="room-service">Nước + mạng + rác + gửi xe (đ)</label>
+                <input id="room-service" class="num" type="number" min="0" step="10000" value="320000">
+              </div>
+            </div>
+
+            <div id="room-breakdown" class="bill-breakdown"></div>
+
+            <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button id="btn-copy-bill" class="btn btn-primary" type="button">Sao chép phiếu báo gửi Zalo</button>
+              <span id="copy-status" style="font-size:0.86rem;color:var(--buy);font-weight:500;"></span>
+            </div>
+          </div>
         </div>
-        <label>Mục tiêu tổng kết môn
-          <select id="target-grade">
-            <option value="4.0">4.0 (Qua môn - Điểm D)</option>
-            <option value="5.5" selected>5.5 (Khá an toàn - Điểm C)</option>
-            <option value="7.0">7.0 (Khá - Điểm B)</option>
-            <option value="8.5">8.5 (Giỏi - Điểm A)</option>
+      </div>
+    </section>
+
+    <section id="bang-so-sanh" class="section-block" style="padding-top:8px;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Bảng so sánh nhanh đồ sinh viên dưới 400k</h2>
+            <p>Lọc theo nhu cầu thực tế hoặc bấm vào tên món để xem kỹ điểm trừ trước khi đặt.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div id="category-filters" class="cat-chips" role="group" aria-label="Lọc theo danh mục"></div>
+          <select id="sort-select" class="sort-select" aria-label="Sắp xếp sản phẩm">
+            <option value="featured">Sắp xếp: Đề xuất biên tập</option>
+            <option value="score">Sắp xếp: Điểm cao nhất</option>
+            <option value="price_asc">Sắp xếp: Giá thấp đến cao</option>
           </select>
-        </label>
-        <button id="btn-calc-exam" type="button">Tính điểm cần thi</button>
-        <div id="exam-result" class="result-box">Nhập điểm của bạn rồi bấm tính.</div>
-      </div>
+        </div>
 
-      <div class="card">
-        <span class="badge">Phòng trọ</span>
-        <h3>Chia tiền phòng &amp; điện nước cuối tháng</h3>
-        <div class="form-row">
-          <label>Tiền phòng (VNĐ)<input id="room-rent" type="number" value="3000000"></label>
-          <label>Số người ở<input id="room-people" type="number" value="2" min="1"></label>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Phù hợp nhất cho</th>
+                <th>Điểm</th>
+                <th>Khoảng giá</th>
+                <th>Tham khảo</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
         </div>
-        <div class="form-row">
-          <label>Số điện tiêu thụ (kWh)<input id="room-elec" type="number" value="110"></label>
-          <label>Giá điện (đ/số)<input id="elec-price" type="number" value="3800"></label>
+
+        <div id="danh-gia" class="section-head" style="margin-top:16px;">
+          <div>
+            <h2>Chi tiết từng món đồ đã tổng hợp</h2>
+            <p>Ảnh minh họa thực tế, thông số cần lưu ý và liên kết tìm sản phẩm uy tín.</p>
+          </div>
         </div>
-        <label>Tiền nước + rác + mạng (VNĐ)<input id="room-water" type="number" value="250000"></label>
-        <button id="btn-calc-room" type="button">Chia tiền ngay</button>
-        <div id="room-result" class="result-box">Nhập số tiền để tính phần mỗi người.</div>
+
+        <div id="product-grid" class="product-grid"></div>
       </div>
     </section>
-
-    <h2 id="gear" class="section-title">2. So sánh đồ học tập &amp; phòng trọ đáng mua</h2>
-    <section id="product-grid" class="grid-2"></section>
   </main>
 
-  <footer>
-    <div class="container">
-      Trạm Sinh Viên · Cập nhật tự động hàng ngày. Lưu ý: Một số liên kết mua sắm là liên kết tiếp thị liên kết (Affiliate) giúp duy trì miễn phí toàn bộ công cụ trên trang mà không làm tăng giá sản phẩm của bạn.
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Trạm Sinh Viên</strong> — Dự án công cụ học tập miễn phí và đánh giá đồ dùng sinh viên tại Hà Nội.
+      </div>
+      <div>
+        Một số liên kết mua sắm trên trang là liên kết tiếp thị liên kết (Affiliate) giúp duy trì tên miền và công cụ miễn phí.
+      </div>
     </div>
   </footer>
+
   <script src="./app.js"></script>
 </body>
 </html>
