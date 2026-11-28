@@ -1,24 +1,67 @@
+// Safe DOM node builder (zero innerHTML usage to guarantee DOM-XSS immunity)
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "class") node.className = String(v);
+      else if (k === "dataset") {
+        for (const [dk, dv] of Object.entries(v)) node.dataset[dk] = String(dv);
+      } else {
+        node.setAttribute(k, String(v));
+      }
+    }
+  }
+  for (const ch of children) {
+    if (ch === null || ch === undefined || ch === false) continue;
+    if (Array.isArray(ch)) {
+      for (const item of ch) {
+        if (item !== null && item !== undefined && item !== false) {
+          node.append(typeof item === "string" ? document.createTextNode(item) : item);
+        }
+      }
+    } else {
+      node.append(typeof ch === "string" ? document.createTextNode(ch) : ch);
+    }
+  }
+  return node;
+}
+
+function safeUrl(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "#";
+  if (s.startsWith("./") || s.startsWith("../") || s.startsWith("#")) return s;
+  try {
+    const parsed = new URL(s, window.location.origin);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+  } catch (_) {}
+  return "#";
+}
+
 // Theme toggle
 function initTheme() {
   const btn = document.getElementById("theme-toggle");
   const label = document.getElementById("theme-label");
   if (!btn || !label) return;
 
+  const isEffectiveDark = () => {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  };
+
   const syncLabel = () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    label.textContent = isDark ? "Giao diện sáng" : "Giao diện tối";
+    label.textContent = isEffectiveDark() ? "Giao diện sáng" : "Giao diện tối";
   };
   syncLabel();
 
   btn.addEventListener("click", () => {
-    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-    if (isDark) {
-      document.documentElement.removeAttribute("data-theme");
-      localStorage.setItem("tsv_theme", "light");
-    } else {
-      document.documentElement.setAttribute("data-theme", "dark");
-      localStorage.setItem("tsv_theme", "dark");
-    }
+    const next = isEffectiveDark() ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("tsv_theme", next);
+    } catch (_) {}
     syncLabel();
   });
 }
@@ -44,30 +87,28 @@ function updateExamTargets() {
   const grid = document.getElementById("grade-targets-grid");
   if (!grid) return;
 
-  grid.innerHTML = milestones.map((m) => {
+  const cells = milestones.map((m) => {
     const raw = (m.target - (cc * (wcc / 100) + gk * (wgk / 100))) / (wck / 100);
     let text = "";
     let cls = "ok";
     if (raw <= 0) {
       text = "Đạt sẵn";
-      cls = "ok";
     } else if (raw > 10) {
-      text = `${raw.toFixed(1)} (Quá 10)`;
+      text = `${raw.toFixed(1)} (>10)`;
       cls = "impossible";
     } else {
       text = `${raw.toFixed(2)}đ`;
       cls = raw >= 8.0 ? "hard" : "ok";
     }
-    return `
-      <div class="grade-cell ${cls}">
-        <span class="grade-label">${m.label}</span>
-        <span class="grade-val num">${text}</span>
-      </div>
-    `;
-  }).join("");
+    return el("div", { class: `grade-cell ${cls}` },
+      el("span", { class: "grade-label" }, m.label),
+      el("span", { class: "grade-val num" }, text)
+    );
+  });
+  grid.replaceChildren(...cells);
 }
 
-// Tool 1B: Multi-course GPA calculator (stored in localStorage)
+// Tool 1B: Multi-course GPA calculator
 const DEFAULT_COURSES = [
   { name: "Giải tích 1", credits: 3, score10: 7.5 },
   { name: "Tin học đại cương", credits: 3, score10: 8.6 },
@@ -75,14 +116,14 @@ const DEFAULT_COURSES = [
 ];
 
 function score10To4(s) {
-  if (s >= 8.5) return { g4: 4.0, letter: "A" };
-  if (s >= 8.0) return { g4: 3.5, letter: "B+" };
-  if (s >= 7.0) return { g4: 3.0, letter: "B" };
-  if (s >= 6.5) return { g4: 2.5, letter: "C+" };
-  if (s >= 5.5) return { g4: 2.0, letter: "C" };
-  if (s >= 5.0) return { g4: 1.5, letter: "D+" };
-  if (s >= 4.0) return { g4: 1.0, letter: "D" };
-  return { g4: 0.0, letter: "F" };
+  if (s >= 8.5) return 4.0;
+  if (s >= 8.0) return 3.5;
+  if (s >= 7.0) return 3.0;
+  if (s >= 6.5) return 2.5;
+  if (s >= 5.5) return 2.0;
+  if (s >= 5.0) return 1.5;
+  if (s >= 4.0) return 1.0;
+  return 0.0;
 }
 
 function loadCourses() {
@@ -94,7 +135,24 @@ function loadCourses() {
 }
 
 function saveCourses(courses) {
-  localStorage.setItem("tsv_courses", JSON.stringify(courses));
+  try {
+    localStorage.setItem("tsv_courses", JSON.stringify(courses));
+  } catch (_) {}
+}
+
+function makeCloseIcon() {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("width", "14");
+  svg.setAttribute("height", "14");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2");
+  const p = document.createElementNS(ns, "path");
+  p.setAttribute("d", "M18 6L6 18M6 6l12 12");
+  svg.appendChild(p);
+  return svg;
 }
 
 function initGpaTool() {
@@ -103,30 +161,17 @@ function initGpaTool() {
   const summaryEl = document.getElementById("gpa-summary");
   if (!rowsEl || !summaryEl) return;
 
-  function render() {
-    rowsEl.innerHTML = courses.map((c, idx) => `
-      <div class="gpa-row" data-idx="${idx}">
-        <input type="text" value="${escapeHtml(c.name)}" placeholder="Tên môn" data-field="name" aria-label="Tên môn học">
-        <input type="number" class="num" min="1" max="10" value="${c.credits}" data-field="credits" aria-label="Số tín chỉ">
-        <input type="number" class="num" min="0" max="10" step="0.1" value="${c.score10}" data-field="score10" aria-label="Điểm hệ 10">
-        <button class="icon-btn" type="button" data-remove="${idx}" aria-label="Xóa môn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-    `).join("");
-
+  function renderSummary() {
     let totalCred = 0;
     let sum10 = 0;
     let sum4 = 0;
-    courses.forEach((c) => {
+    for (const c of courses) {
       const cr = Math.max(0, parseFloat(c.credits) || 0);
       const s10 = Math.min(10, Math.max(0, parseFloat(c.score10) || 0));
-      const { g4 } = score10To4(s10);
       totalCred += cr;
       sum10 += cr * s10;
-      sum4 += cr * g4;
-    });
-
+      sum4 += cr * score10To4(s10);
+    }
     const gpa10 = totalCred ? (sum10 / totalCred).toFixed(2) : "0.00";
     const gpa4 = totalCred ? (sum4 / totalCred).toFixed(2) : "0.00";
     let rank = "Cần cố gắng";
@@ -135,16 +180,36 @@ function initGpaTool() {
     else if (parseFloat(gpa4) >= 2.5) rank = "Khá";
     else if (parseFloat(gpa4) >= 2.0) rank = "Trung bình";
 
-    summaryEl.innerHTML = `
-      <div>
-        <span style="font-size:0.84rem;color:var(--muted);">Tổng <strong class="num">${totalCred}</strong> tín chỉ · Xếp loại: <strong>${rank}</strong></span>
-      </div>
-      <div style="display:flex;gap:14px;align-items:baseline;">
-        <span style="font-size:0.88rem;">Hệ 10: <strong class="num">${gpa10}</strong></span>
-        <span style="font-size:1rem;color:var(--brand);">GPA Hệ 4: <strong class="num">${gpa4}</strong></span>
-      </div>
-    `;
+    summaryEl.replaceChildren(
+      el("span", {},
+        "Tổng ",
+        el("strong", { class: "num" }, String(totalCred)),
+        " tín chỉ · ",
+        el("strong", {}, rank)
+      ),
+      el("span", {},
+        "Hệ 10: ",
+        el("strong", { class: "num" }, gpa10),
+        " · GPA 4: ",
+        el("strong", { class: "num summary-gpa-highlight" }, gpa4)
+      )
+    );
     saveCourses(courses);
+  }
+
+  function renderRows() {
+    const rows = courses.map((c, idx) => {
+      const nameIn = el("input", { type: "text", placeholder: "Tên môn", "aria-label": "Tên môn học", dataset: { field: "name" } });
+      nameIn.value = c.name;
+      const credIn = el("input", { type: "number", class: "num", min: "1", max: "10", "aria-label": "Số tín chỉ", dataset: { field: "credits" } });
+      credIn.value = c.credits;
+      const scoreIn = el("input", { type: "number", class: "num", min: "0", max: "10", step: "0.1", "aria-label": "Điểm hệ 10", dataset: { field: "score10" } });
+      scoreIn.value = c.score10;
+      const rmBtn = el("button", { class: "icon-btn", type: "button", "aria-label": "Xóa môn", dataset: { remove: idx } }, makeCloseIcon());
+      return el("div", { class: "gpa-row", dataset: { idx } }, nameIn, credIn, scoreIn, rmBtn);
+    });
+    rowsEl.replaceChildren(...rows);
+    renderSummary();
   }
 
   rowsEl.addEventListener("input", (e) => {
@@ -154,7 +219,7 @@ function initGpaTool() {
     const field = e.target.dataset.field;
     if (!courses[idx] || !field) return;
     courses[idx][field] = field === "name" ? e.target.value : parseFloat(e.target.value) || 0;
-    render();
+    renderSummary();
   });
 
   rowsEl.addEventListener("click", (e) => {
@@ -162,23 +227,23 @@ function initGpaTool() {
     if (!btn) return;
     const idx = parseInt(btn.dataset.remove, 10);
     courses.splice(idx, 1);
-    render();
+    renderRows();
   });
 
   document.getElementById("btn-add-course")?.addEventListener("click", () => {
     courses.push({ name: `Môn học ${courses.length + 1}`, credits: 3, score10: 7.5 });
-    render();
+    renderRows();
   });
 
   document.getElementById("btn-reset-courses")?.addEventListener("click", () => {
     courses = DEFAULT_COURSES.map((c) => ({ ...c }));
-    render();
+    renderRows();
   });
 
-  render();
+  renderRows();
 }
 
-// Tool 2: Dorm room bill splitter + Zalo copy
+// Tool 2: Dorm room bill splitter
 let lastBillText = "";
 function updateRoomBill() {
   const rent = Math.max(0, parseFloat(document.getElementById("room-rent")?.value) || 0);
@@ -196,12 +261,24 @@ function updateRoomBill() {
 
   const box = document.getElementById("room-breakdown");
   if (!box) return;
-  box.innerHTML = `
-    <div class="bill-row"><span>Tiền phòng</span><span class="num">${fmt(rent)}</span></div>
-    <div class="bill-row"><span>Tiền điện (${kwh} số × ${fmt(elecPrice)})</span><span class="num">${fmt(elecTotal)}</span></div>
-    <div class="bill-row"><span>Nước, mạng, rác, dịch vụ</span><span class="num">${fmt(service)}</span></div>
-    <div class="bill-row total"><span>Tổng phòng (${people} người) · Mỗi người đóng</span><span class="num" style="color:var(--buy)">${fmt(perPerson)}</span></div>
-  `;
+  box.replaceChildren(
+    el("div", { class: "bill-row" },
+      el("span", {}, "Tiền phòng"),
+      el("span", { class: "num" }, fmt(rent))
+    ),
+    el("div", { class: "bill-row" },
+      el("span", {}, `Tiền điện (${kwh} số × ${fmt(elecPrice)})`),
+      el("span", { class: "num" }, fmt(elecTotal))
+    ),
+    el("div", { class: "bill-row" },
+      el("span", {}, "Nước, mạng, rác"),
+      el("span", { class: "num" }, fmt(service))
+    ),
+    el("div", { class: "bill-row total" },
+      el("span", {}, `Tổng (${people} người) · Mỗi người`),
+      el("span", { class: "num bill-per-person" }, fmt(perPerson))
+    )
+  );
 
   lastBillText = [
     `TIỀN PHÒNG THÁNG NÀY (${people} người)`,
@@ -213,23 +290,48 @@ function updateRoomBill() {
   ].join("\n");
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-// Product comparison & cards
+// Product catalog, search, budget filter, and RTINGS subscore bars
 let allProducts = [];
 let activeCategory = "Tất cả";
+let activeMaxPrice = 0;
 let activeSort = "featured";
+let searchQuery = "";
 
 function fallbackImageSvg(title) {
-  const safe = escapeHtml(title.slice(0, 32));
+  const safe = String(title || "Trạm Sinh Viên").slice(0, 32).replace(/[<>&"]/g, "");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#eef1f5"/><rect x="64" y="64" width="672" height="472" rx="16" fill="#ffffff" stroke="#d1d5db"/><text x="400" y="305" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#4b5563">${safe}</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+
+function getSubscores(item) {
+  if (Array.isArray(item.subscores) && item.subscores.length) return item.subscores;
+  const base = Number(item.score) || 8.8;
+  return [
+    { label: "Độ hoàn thiện", val: Math.min(9.8, +(base + 0.1).toFixed(1)) },
+    { label: "Tính thực tế", val: base },
+    { label: "Đáng tiền / Giá", val: Math.max(7.5, +(base - 0.1).toFixed(1)) }
+  ];
+}
+
+function parsePriceNum(item) {
+  if (typeof item.price_num === "number" && item.price_num > 0) return item.price_num;
+  const m = String(item.price_range || "").replace(/\./g, "").match(/\d+/);
+  return m ? parseInt(m[0], 10) * (m[0].length <= 3 ? 1000 : 1) : 999999;
+}
+
+function resetFilters() {
+  activeCategory = "Tất cả";
+  activeMaxPrice = 0;
+  searchQuery = "";
+  const searchEl = document.getElementById("search-input");
+  if (searchEl) searchEl.value = "";
+  document.querySelectorAll("#category-filters .filter-chip").forEach((b) => {
+    b.classList.toggle("active", b.dataset.cat === "Tất cả");
+  });
+  document.querySelectorAll("#budget-filters .budget-chip").forEach((b) => {
+    b.classList.toggle("active", b.dataset.maxprice === "0");
+  });
+  renderCatalog();
 }
 
 function renderCatalog() {
@@ -237,62 +339,129 @@ function renderCatalog() {
   const grid = document.getElementById("product-grid");
   if (!tbody || !grid) return;
 
-  let list = allProducts.filter((p) => activeCategory === "Tất cả" || p.category === activeCategory);
+  const q = searchQuery.trim().toLowerCase();
+  let list = allProducts.filter((p) => {
+    const matchCat = activeCategory === "Tất cả" || p.category === activeCategory;
+    const pNum = parsePriceNum(p);
+    const matchBudget = !activeMaxPrice || pNum <= activeMaxPrice;
+    const haystack = `${p.title} ${p.category} ${p.summary} ${p.best_for || ""}`.toLowerCase();
+    const matchSearch = !q || haystack.includes(q);
+    return matchCat && matchBudget && matchSearch;
+  });
+
   if (activeSort === "score") {
     list = [...list].sort((a, b) => (b.score || 8.5) - (a.score || 8.5));
   } else if (activeSort === "price_asc") {
-    list = [...list].sort((a, b) => (a.price_num || 999999) - (b.price_num || 999999));
+    list = [...list].sort((a, b) => parsePriceNum(a) - parsePriceNum(b));
   }
 
-  tbody.innerHTML = list.map((item) => {
-    const buyUrl = item.final_url || item.affiliate_url || item.raw_shopee_url || "#";
-    const score = (item.score || 8.8).toFixed(1);
-    const bestFor = item.best_for || item.badge || item.category;
-    return `
-      <tr>
-        <td><strong><a href="./p/${item.slug}.html" style="color:var(--text);">${escapeHtml(item.title)}</a></strong></td>
-        <td>${escapeHtml(item.category)}</td>
-        <td style="color:var(--text-secondary);">${escapeHtml(bestFor)}</td>
-        <td><span class="score-tag num">${score}/10</span></td>
-        <td class="num" style="font-weight:600;">${escapeHtml(item.price_range)}</td>
-        <td><a class="btn btn-buy btn-sm" href="${buyUrl}" target="_blank" rel="nofollow sponsored noopener">Xem giá</a></td>
-      </tr>
-    `;
-  }).join("");
+  if (!list.length) {
+    const resetBtn = el("button", { class: "btn btn-primary btn-sm", type: "button" }, "Xem lại tất cả sản phẩm");
+    resetBtn.addEventListener("click", resetFilters);
+    grid.replaceChildren(
+      el("div", { class: "empty-state" },
+        el("p", {}, "Chưa có món đồ nào khớp với bộ lọc hiện tại."),
+        resetBtn
+      )
+    );
+    tbody.replaceChildren(
+      el("tr", {},
+        el("td", { colspan: "6" }, "Không tìm thấy kết quả phù hợp.")
+      )
+    );
+    return;
+  }
 
-  grid.innerHTML = list.map((item) => {
-    const buyUrl = item.final_url || item.affiliate_url || item.raw_shopee_url || "#";
+  const cardNodes = list.map((item) => {
+    const buyUrl = safeUrl(item.final_url || item.affiliate_url || item.raw_shopee_url);
+    const detailUrl = `./p/${encodeURIComponent(item.slug)}.html`;
     const imgSrc = item.image ? `./${item.image}` : fallbackImageSvg(item.title);
-    const score = (item.score || 8.8).toFixed(1);
-    const bestFor = item.best_for ? `<div class="card-fit"><strong>Phù hợp nhất:</strong> ${escapeHtml(item.best_for)}</div>` : "";
+    const score = (Number(item.score) || 8.8).toFixed(1);
+    const subs = getSubscores(item);
+    const firstPro = Array.isArray(item.pros) && item.pros[0] ? item.pros[0] : "";
+    const firstCon = Array.isArray(item.cons) && item.cons[0] ? item.cons[0] : "";
+
+    const imgEl = el("img", {
+      src: imgSrc,
+      alt: item.title,
+      width: "800",
+      height: "600",
+      loading: "lazy",
+      decoding: "async"
+    });
+
+    const subRows = subs.map((s) =>
+      el("div", { class: "subscore-row" },
+        el("span", { class: "subscore-label" }, s.label),
+        el("progress", { class: "score-bar", max: "10", value: String(s.val), "aria-label": `${s.label} ${s.val} trên 10` }),
+        el("span", { class: "subscore-val num" }, Number(s.val).toFixed(1))
+      )
+    );
+
+    const verdictEl = (firstPro || firstCon)
+      ? el("details", { class: "quick-verdict" },
+          el("summary", {}, "Xem nhanh Ưu & Nhược điểm"),
+          el("div", { class: "quick-verdict-body" },
+            firstPro ? el("div", {}, el("strong", { class: "verdict-pro" }, "Ưu: "), firstPro) : null,
+            firstCon ? el("div", {}, el("strong", { class: "verdict-con" }, "Lưu ý: "), firstCon) : null
+          )
+        )
+      : null;
+
     const ytBtn = item.youtube_url
-      ? `<a class="btn btn-outline btn-sm" href="${item.youtube_url}" target="_blank" rel="noopener">Video 30s</a>`
-      : "";
-    return `
-      <article class="product-card">
-        <a class="card-media" href="./p/${item.slug}.html">
-          <img src="${imgSrc}" alt="${escapeHtml(item.title)}" loading="lazy">
-        </a>
-        <div class="card-body">
-          <div class="card-top-meta">
-            <span>${escapeHtml(item.category)}</span>
-            <span class="score-tag num">${score} / 10</span>
-          </div>
-          <h3 class="card-title"><a href="./p/${item.slug}.html">${escapeHtml(item.title)}</a></h3>
-          <p class="card-summary">${escapeHtml(item.summary)}</p>
-          ${bestFor}
-          <div class="card-footer">
-            <div class="card-price num">${escapeHtml(item.price_range)}</div>
-            <div class="card-actions">
-              <a class="btn btn-outline btn-sm" href="./p/${item.slug}.html">Xem chi tiết</a>
-              ${ytBtn}
-              <a class="btn btn-buy btn-sm" href="${buyUrl}" target="_blank" rel="nofollow sponsored noopener">Kiểm tra giá Shopee</a>
-            </div>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
+      ? el("a", { class: "btn btn-outline btn-sm", href: safeUrl(item.youtube_url), target: "_blank", rel: "noopener noreferrer" }, "Video 30s")
+      : null;
+
+    return el("article", { class: "product-card" },
+      el("a", { class: "card-media", href: detailUrl }, imgEl),
+      el("div", { class: "card-body" },
+        el("div", { class: "card-top-meta" },
+          el("span", {}, item.category),
+          el("span", { class: "score-tag num" }, `${score} / 10`)
+        ),
+        el("h3", { class: "card-title" },
+          el("a", { href: detailUrl }, item.title)
+        ),
+        el("p", { class: "card-summary" }, item.summary),
+        el("div", { class: "subscore-list" }, ...subRows),
+        verdictEl,
+        el("div", { class: "card-footer" },
+          el("div", { class: "card-price-row" },
+            el("span", { class: "card-price num" }, item.price_range)
+          ),
+          el("div", { class: "card-actions" },
+            el("a", { class: "btn btn-outline btn-sm", href: detailUrl }, "Chi tiết"),
+            ytBtn,
+            el("a", { class: "btn btn-buy btn-sm", href: buyUrl, target: "_blank", rel: "nofollow sponsored noopener noreferrer" }, "Xem giá Shopee")
+          )
+        )
+      )
+    );
+  });
+  grid.replaceChildren(...cardNodes);
+
+  const tableRows = list.map((item) => {
+    const buyUrl = safeUrl(item.final_url || item.affiliate_url || item.raw_shopee_url);
+    const detailUrl = `./p/${encodeURIComponent(item.slug)}.html`;
+    const score = (Number(item.score) || 8.8).toFixed(1);
+    const bestFor = item.best_for || item.badge || item.category;
+
+    return el("tr", {},
+      el("th", { scope: "row" },
+        el("a", { class: "row-link", href: detailUrl }, item.title)
+      ),
+      el("td", { dataset: { label: "Danh mục" } }, item.category),
+      el("td", { dataset: { label: "Phù hợp nhất cho" } }, bestFor),
+      el("td", { dataset: { label: "Điểm" } },
+        el("span", { class: "score-tag num" }, `${score}/10`)
+      ),
+      el("td", { class: "num", dataset: { label: "Khoảng giá" } }, item.price_range),
+      el("td", { dataset: { label: "Tham khảo" } },
+        el("a", { class: "btn btn-buy btn-sm", href: buyUrl, target: "_blank", rel: "nofollow sponsored noopener noreferrer" }, "Xem giá")
+      )
+    );
+  });
+  tbody.replaceChildren(...tableRows);
 }
 
 async function initProducts() {
@@ -310,14 +479,34 @@ async function initProducts() {
   const cats = ["Tất cả", ...new Set(allProducts.map((p) => p.category))];
   const filterWrap = document.getElementById("category-filters");
   if (filterWrap) {
-    filterWrap.innerHTML = cats.map((c) =>
-      `<button class="cat-chip ${c === activeCategory ? "active" : ""}" type="button" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
-    ).join("");
+    const catNodes = [
+      el("span", { class: "chip-group-label" }, "Danh mục:"),
+      ...cats.map((c) =>
+        el("button", {
+          class: `filter-chip ${c === activeCategory ? "active" : ""}`,
+          type: "button",
+          dataset: { cat: c }
+        }, c)
+      )
+    ];
+    filterWrap.replaceChildren(...catNodes);
+
     filterWrap.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-cat]");
       if (!btn) return;
       activeCategory = btn.dataset.cat;
-      filterWrap.querySelectorAll(".cat-chip").forEach((el) => el.classList.toggle("active", el === btn));
+      filterWrap.querySelectorAll(".filter-chip").forEach((b) => b.classList.toggle("active", b === btn));
+      renderCatalog();
+    });
+  }
+
+  const budgetWrap = document.getElementById("budget-filters");
+  if (budgetWrap) {
+    budgetWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-maxprice]");
+      if (!btn) return;
+      activeMaxPrice = parseInt(btn.dataset.maxprice, 10) || 0;
+      budgetWrap.querySelectorAll(".budget-chip").forEach((b) => b.classList.toggle("active", b === btn));
       renderCatalog();
     });
   }
@@ -327,13 +516,26 @@ async function initProducts() {
     renderCatalog();
   });
 
+  const searchInput = document.getElementById("search-input");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+  }
+
   renderCatalog();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
 
-  // Grade tool tabs
   document.querySelectorAll("[data-grade-tab]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const mode = btn.dataset.gradeTab;
@@ -343,7 +545,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Weight presets & live input calc
   document.querySelectorAll(".preset-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b === btn));
@@ -358,7 +559,6 @@ document.addEventListener("DOMContentLoaded", () => {
   updateExamTargets();
   initGpaTool();
 
-  // Room splitter live calc + copy
   ["room-rent", "room-people", "elec-old", "elec-new", "elec-price", "room-service"].forEach((id) => {
     document.getElementById(id)?.addEventListener("input", updateRoomBill);
   });

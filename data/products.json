@@ -7,6 +7,11 @@
     "price_range": "139.000đ – 249.000đ",
     "price_num": 139000,
     "score": 9.0,
+    "subscores": [
+      { "label": "An toàn chịu tải", "val": 9.2 },
+      { "label": "Độ gọn bàn học", "val": 9.1 },
+      { "label": "Đáng tiền / Giá", "val": 8.8 }
+    ],
     "best_for": "Bàn học phòng trọ nhiều dây sạc rối",
     "badge": "Mới cập nhật",
     "image": "assets/images/o-cam-dien-da-nang-usb-type-c-phong-tro.webp",
@@ -36,6 +41,11 @@
     "price_range": "95.000đ – 220.000đ",
     "price_num": 95000,
     "score": 9.1,
+    "subscores": [
+      { "label": "Độ chắc chắn", "val": 9.3 },
+      { "label": "Hiệu quả tản nhiệt", "val": 9.0 },
+      { "label": "Đáng tiền / Giá", "val": 9.1 }
+    ],
     "best_for": "Ngồi code và gõ báo cáo trên 3 tiếng/ngày",
     "badge": "Điểm cao nhất",
     "image": "assets/images/gia-do-laptop-nhom-tan-nhiet.webp",
@@ -65,6 +75,11 @@
     "price_range": "129.000đ – 249.000đ",
     "price_num": 129000,
     "score": 8.9,
+    "subscores": [
+      { "label": "Độ êm nút bấm", "val": 9.4 },
+      { "label": "Pin & Kết nối", "val": 8.7 },
+      { "label": "Đáng tiền / Giá", "val": 8.8 }
+    ],
     "best_for": "Hay mang laptop lên thư viện và phòng tự học",
     "badge": "Phổ biến nhất",
     "image": "assets/images/chuot-khong-day-silent-hoc-thu-vien.webp",
@@ -94,6 +109,11 @@
     "price_range": "89.000đ – 199.000đ",
     "price_num": 89000,
     "score": 8.7,
+    "subscores": [
+      { "label": "Dịu mắt học khuya", "val": 8.8 },
+      { "label": "Tiết kiệm diện tích", "val": 9.2 },
+      { "label": "Đáng tiền / Giá", "val": 8.5 }
+    ],
     "best_for": "Bàn học trọ nhỏ hẹp dưới 80cm",
     "badge": "Tiết kiệm chỗ",
     "image": "assets/images/den-kep-ban-chong-can-hoc-khuya.webp",
@@ -123,6 +143,11 @@
     "price_range": "249.000đ – 399.000đ",
     "price_num": 249000,
     "score": 8.6,
+    "subscores": [
+      { "label": "Độ rõ giọng nói", "val": 8.9 },
+      { "label": "Thời lượng pin", "val": 8.8 },
+      { "label": "Cách âm xe buýt", "val": 8.2 }
+    ],
     "best_for": "Luyện nghe tiếng Anh và đi xe buýt mỗi ngày",
     "badge": "Đáng cân nhắc",
     "image": "assets/images/tai-nghe-chong-on-hoc-tieng-anh.webp",
