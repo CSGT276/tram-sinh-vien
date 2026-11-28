@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Công Cụ Học Kỳ &amp; Chia Tiền Trọ | Trạm Sinh Viên</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <meta name="description" content="Tính điểm thi cuối kỳ cần đạt theo 4 mốc D/C/B/A, quy đổi GPA nhiều môn học hệ 10 sang hệ 4 và chia tiền phòng trọ gửi nhanh qua Zalo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./theme-init.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-wrap" href="./index.html">
+        <span class="brand-mark">TS</span>
+        <span>Trạm Sinh Viên</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <div class="nav-links">
+          <a href="./index.html">Trang chủ</a>
+          <a href="./cong-cu.html" aria-current="page">Công cụ</a>
+          <a href="./cham-diem.html">Chấm điểm</a>
+          <a href="./so-sanh.html">So sánh</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Đổi chế độ sáng tối">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span id="theme-label">Giao diện tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Trang chủ</a>
+          <span>/</span>
+          <span class="breadcrumb-current">Công cụ học kỳ &amp; phòng trọ</span>
+        </nav>
+        <h1>Công cụ tính điểm cuối kỳ, GPA &amp; Chia tiền trọ</h1>
+        <p>Mọi phép tính chạy trực tiếp trên trình duyệt và tự lưu cục bộ trên thiết bị của bạn, không gửi dữ liệu ra ngoài.</p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="tools-two-col">
+        <!-- Tool 1: Exam Targets + Multi-course GPA -->
+        <section class="bento-tile" aria-label="Tính điểm cuối kỳ và GPA">
+          <div class="tile-head">
+            <div>
+              <span class="tile-kicker">Học tập · Tự lưu máy</span>
+              <h2>Tính điểm cuối kỳ &amp; GPA nhiều môn</h2>
+              <p class="tile-sub">Xem ngay điểm thi cần đạt theo 4 mốc D/C/B/A hoặc tính GPA cả học kỳ.</p>
+            </div>
+          </div>
+
+          <div class="tab-strip" role="tablist">
+            <button class="tab-btn active" type="button" data-grade-tab="target">Điểm cần thi</button>
+            <button class="tab-btn" type="button" data-grade-tab="gpa">GPA nhiều môn</button>
+          </div>
+
+          <div id="panel-target">
+            <div class="preset-row" aria-label="Chọn nhanh tỷ lệ điểm">
+              <button class="preset-btn active" type="button" data-wcc="10" data-wgk="30">10 - 30 - 60</button>
+              <button class="preset-btn" type="button" data-wcc="10" data-wgk="20">10 - 20 - 70</button>
+              <button class="preset-btn" type="button" data-wcc="20" data-wgk="20">20 - 20 - 60</button>
+            </div>
+
+            <div class="field-grid">
+              <div class="field">
+                <label for="score-cc">Chuyên cần (hệ 10)</label>
+                <input id="score-cc" class="num" type="number" min="0" max="10" step="0.1" value="9">
+              </div>
+              <div class="field">
+                <label for="w-cc">% Chuyên cần</label>
+                <input id="w-cc" class="num" type="number" min="0" max="50" value="10">
+              </div>
+              <div class="field">
+                <label for="score-gk">Giữa kỳ (hệ 10)</label>
+                <input id="score-gk" class="num" type="number" min="0" max="10" step="0.1" value="6.5">
+              </div>
+              <div class="field">
+                <label for="w-gk">% Giữa kỳ</label>
+                <input id="w-gk" class="num" type="number" min="0" max="60" value="30">
+              </div>
+            </div>
+
+            <div class="weight-caption">Điểm cuối kỳ cần đạt (<strong id="w-ck-label" class="num">60%</strong> trọng số):</div>
+            <div id="grade-targets-grid" class="grade-targets"></div>
+          </div>
+
+          <div id="panel-gpa" class="hidden">
+            <div id="gpa-rows" class="gpa-list"></div>
+            <div class="gpa-actions">
+              <button id="btn-add-course" class="btn btn-outline btn-sm" type="button">Thêm môn</button>
+              <button id="btn-reset-courses" class="btn btn-outline btn-sm" type="button">Khôi phục mẫu</button>
+            </div>
+            <div id="gpa-summary" class="summary-bar"></div>
+          </div>
+
+          <div class="scale-note">
+            <strong>Thang quy đổi tham khảo:</strong> A (8.5–10 = 4.0) · B+ (8.0–8.4 = 3.5) · B (7.0–7.9 = 3.0) · C+ (6.5–6.9 = 2.5) · C (5.5–6.4 = 2.0) · D (4.0–5.4 = 1.0).
+          </div>
+        </section>
+
+        <!-- Tool 2: Dorm Room & Electricity Bill Splitter -->
+        <section class="bento-tile" aria-label="Chia tiền phòng trọ và điện nước">
+          <div class="tile-head">
+            <div>
+              <span class="tile-kicker tile-kicker-buy">Phòng trọ · Chốt sổ cuối tháng</span>
+              <h2>Chia tiền phòng &amp; công tơ điện</h2>
+              <p class="tile-sub">Nhập số điện cũ – mới rồi bấm chép gửi thẳng nhóm Zalo cả phòng.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="room-rent">Tiền phòng (đ)</label>
+              <input id="room-rent" class="num" type="number" min="0" step="50000" value="3200000">
+            </div>
+            <div class="field">
+              <label for="room-people">Số người ở</label>
+              <input id="room-people" class="num" type="number" min="1" max="20" value="2">
+            </div>
+            <div class="field">
+              <label for="elec-old">Số điện cũ (kWh)</label>
+              <input id="elec-old" class="num" type="number" min="0" value="1240">
+            </div>
+            <div class="field">
+              <label for="elec-new">Số điện mới (kWh)</label>
+              <input id="elec-new" class="num" type="number" min="0" value="1355">
+            </div>
+            <div class="field">
+              <label for="elec-price">Giá điện (đ/số)</label>
+              <input id="elec-price" class="num" type="number" min="0" step="100" value="3800">
+            </div>
+            <div class="field">
+              <label for="room-service">Nước + mạng + rác (đ)</label>
+              <input id="room-service" class="num" type="number" min="0" step="10000" value="320000">
+            </div>
+          </div>
+
+          <div id="room-breakdown" class="bill-breakdown"></div>
+
+          <div class="bill-actions">
+            <button id="btn-copy-bill" class="btn btn-primary btn-sm" type="button">Sao chép phiếu gửi Zalo</button>
+            <span id="copy-status" class="copy-feedback" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+      </div>
+
+      <div class="cross-link-band">
+        <div>
+          <h2>Cần sắm thêm đồ cho bàn học hay phòng trọ?</h2>
+          <p>Xem bảng chấm điểm 3 tiêu chí hoặc đối chiếu nhanh các món đồ dưới 400k.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-outline btn-sm" href="./cham-diem.html">Xem Chấm điểm đồ</a>
+          <a class="btn btn-primary btn-sm" href="./so-sanh.html">Mở Bảng So sánh</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <span class="footer-brand">Trạm Sinh Viên</span>
+        Sổ tay công cụ học tập miễn phí và đánh giá đồ giá mềm thực tế tại Hà Nội.
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Trang chủ giới thiệu</a>
+        <a href="./cham-diem.html">Chấm điểm đồ sinh viên</a>
+        <a href="./so-sanh.html">Bảng so sánh nhanh</a>
+      </div>
+      <div>
+        Một số liên kết mua sắm là liên kết tiếp thị liên kết (Affiliate) giúp duy trì miễn phí toàn bộ công cụ và bài viết trên trang.
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

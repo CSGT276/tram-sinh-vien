@@ -38,36 +38,213 @@ function safeUrl(raw) {
   return "#";
 }
 
-// Theme toggle
+function isEffectiveDarkTheme() {
+  const attr = document.documentElement.getAttribute("data-theme");
+  if (attr === "dark") return true;
+  if (attr === "light") return false;
+  return Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+
+// Theme toggle + system color-scheme listener
 function initTheme() {
   const btn = document.getElementById("theme-toggle");
   const label = document.getElementById("theme-label");
   if (!btn || !label) return;
 
-  const isEffectiveDark = () => {
-    const attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "dark") return true;
-    if (attr === "light") return false;
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  };
-
   const syncLabel = () => {
-    label.textContent = isEffectiveDark() ? "Giao diện sáng" : "Giao diện tối";
+    label.textContent = isEffectiveDarkTheme() ? "Giao diện sáng" : "Giao diện tối";
   };
   syncLabel();
 
+  if (window.matchMedia) {
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    const onSchemeChange = () => {
+      syncLabel();
+      document.dispatchEvent(new CustomEvent("tsv:themechange"));
+    };
+    if (mql.addEventListener) mql.addEventListener("change", onSchemeChange);
+  }
+
   btn.addEventListener("click", () => {
-    const next = isEffectiveDark() ? "light" : "dark";
+    const next = isEffectiveDarkTheme() ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     try {
       localStorage.setItem("tsv_theme", next);
     } catch (_) {}
     syncLabel();
+    document.dispatchEvent(new CustomEvent("tsv:themechange"));
+  });
+}
+
+// Screen 1: Antigravity-inspired lightweight 60fps floating particles canvas
+function initHeroCanvas() {
+  const canvas = document.getElementById("ag-canvas");
+  const hero = canvas?.closest(".ag-hero");
+  if (!canvas || !hero) return;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pointer = { x: -9999, y: -9999, active: false };
+  const particles = [];
+  const COUNT = 52;
+  let width = 0;
+  let height = 0;
+  let rafId = 0;
+  let isHeroVisible = true;
+  let palette = getPalette();
+
+  function getPalette() {
+    if (isEffectiveDarkTheme()) {
+      return {
+        accent: "rgba(138, 180, 248, 0.52)",
+        muted: "rgba(154, 160, 166, 0.28)"
+      };
+    }
+    return {
+      accent: "rgba(26, 115, 232, 0.34)",
+      muted: "rgba(95, 99, 104, 0.22)"
+    };
+  }
+
+  function seedParticles() {
+    particles.length = 0;
+    for (let i = 0; i < COUNT; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 1.4 + Math.random() * 2.1,
+        vy: -(0.16 + Math.random() * 0.34),
+        vx: (Math.random() - 0.5) * 0.16,
+        phase: Math.random() * Math.PI * 2,
+        isAccent: i % 3 === 0
+      });
+    }
+  }
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    const nextW = Math.max(320, Math.round(rect.width));
+    const nextH = Math.max(420, Math.round(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = nextW;
+    height = nextH;
+    canvas.width = Math.round(nextW * dpr);
+    canvas.height = Math.round(nextH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!particles.length) seedParticles();
+  }
+
+  function drawFrame(animate) {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      if (animate) {
+        p.phase += 0.015;
+        p.x += p.vx + Math.sin(p.phase) * 0.12;
+        p.y += p.vy;
+
+        if (pointer.active) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 0.1 && distSq < 15000) {
+            const dist = Math.sqrt(distSq);
+            const force = (122 - dist) / 122;
+            p.x += (dx / dist) * force * 1.1;
+            p.y += (dy / dist) * force * 1.1;
+          }
+        }
+
+        if (p.y < -12) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -12) p.x = width + 10;
+        else if (p.x > width + 12) p.x = -10;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.isAccent ? palette.accent : palette.muted;
+      ctx.fill();
+    }
+  }
+
+  function stopLoop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  function startLoop() {
+    if (reduceMotion || rafId || !isHeroVisible || document.hidden) return;
+    const tick = () => {
+      if (!isHeroVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      drawFrame(true);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+  }
+
+  resize();
+  drawFrame(false);
+  startLoop();
+
+  if (typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(() => {
+      resize();
+      if (reduceMotion) drawFrame(false);
+    });
+    ro.observe(hero);
+  }
+
+  if (typeof IntersectionObserver !== "undefined") {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          isHeroVisible = entry.isIntersecting;
+          if (isHeroVisible) startLoop();
+          else stopLoop();
+        }
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(hero);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopLoop();
+    else startLoop();
+  });
+
+  document.addEventListener("tsv:themechange", () => {
+    palette = getPalette();
+    drawFrame(false);
+  });
+
+  hero.addEventListener("pointermove", (e) => {
+    const rect = hero.getBoundingClientRect();
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+    pointer.active = true;
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    pointer.active = false;
   });
 }
 
 // Tool 1A: Target exam scores across D / C / B / A
 function updateExamTargets() {
+  const grid = document.getElementById("grade-targets-grid");
+  if (!grid) return;
+
   const cc = Math.min(10, Math.max(0, parseFloat(document.getElementById("score-cc")?.value) || 0));
   const gk = Math.min(10, Math.max(0, parseFloat(document.getElementById("score-gk")?.value) || 0));
   const wcc = Math.min(80, Math.max(0, parseFloat(document.getElementById("w-cc")?.value) || 0));
@@ -83,9 +260,6 @@ function updateExamTargets() {
     { label: "B (7.0)", target: 7.0 },
     { label: "A (8.5)", target: 8.5 }
   ];
-
-  const grid = document.getElementById("grade-targets-grid");
-  if (!grid) return;
 
   const cells = milestones.map((m) => {
     const raw = (m.target - (cc * (wcc / 100) + gk * (wgk / 100))) / (wck / 100);
@@ -156,10 +330,11 @@ function makeCloseIcon() {
 }
 
 function initGpaTool() {
-  let courses = loadCourses();
   const rowsEl = document.getElementById("gpa-rows");
   const summaryEl = document.getElementById("gpa-summary");
   if (!rowsEl || !summaryEl) return;
+
+  let courses = loadCourses();
 
   function renderSummary() {
     let totalCred = 0;
@@ -243,9 +418,36 @@ function initGpaTool() {
   renderRows();
 }
 
-// Tool 2: Dorm room bill splitter
+// Tool 2: Dorm room bill splitter (persisted in localStorage)
 let lastBillText = "";
+const ROOM_INPUT_IDS = ["room-rent", "room-people", "elec-old", "elec-new", "elec-price", "room-service"];
+
+function loadRoomState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("tsv_room_bill") || "null");
+    if (!saved || typeof saved !== "object") return;
+    for (const id of ROOM_INPUT_IDS) {
+      const input = document.getElementById(id);
+      if (input && saved[id] !== undefined) input.value = String(saved[id]);
+    }
+  } catch (_) {}
+}
+
+function saveRoomState() {
+  try {
+    const state = {};
+    for (const id of ROOM_INPUT_IDS) {
+      const input = document.getElementById(id);
+      if (input) state[id] = input.value;
+    }
+    localStorage.setItem("tsv_room_bill", JSON.stringify(state));
+  } catch (_) {}
+}
+
 function updateRoomBill() {
+  const box = document.getElementById("room-breakdown");
+  if (!box) return;
+
   const rent = Math.max(0, parseFloat(document.getElementById("room-rent")?.value) || 0);
   const people = Math.max(1, parseInt(document.getElementById("room-people")?.value, 10) || 1);
   const elecOld = Math.max(0, parseFloat(document.getElementById("elec-old")?.value) || 0);
@@ -259,8 +461,6 @@ function updateRoomBill() {
   const perPerson = total / people;
   const fmt = (n) => Math.round(n).toLocaleString("vi-VN") + "đ";
 
-  const box = document.getElementById("room-breakdown");
-  if (!box) return;
   box.replaceChildren(
     el("div", { class: "bill-row" },
       el("span", {}, "Tiền phòng"),
@@ -288,9 +488,11 @@ function updateRoomBill() {
     `=> Tổng phòng: ${fmt(total)}`,
     `=> Mỗi người đóng: ${fmt(perPerson)}`
   ].join("\n");
+
+  saveRoomState();
 }
 
-// Product catalog, search, budget filter, and RTINGS subscore bars
+// Product catalog, latest cards, search, budget filter & comparison matrix
 let allProducts = [];
 let activeCategory = "Tất cả";
 let activeMaxPrice = 0;
@@ -299,7 +501,7 @@ let searchQuery = "";
 
 function fallbackImageSvg(title) {
   const safe = String(title || "Trạm Sinh Viên").slice(0, 32).replace(/[<>&"]/g, "");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#eef1f5"/><rect x="64" y="64" width="672" height="472" rx="16" fill="#ffffff" stroke="#d1d5db"/><text x="400" y="305" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#4b5563">${safe}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#f1f3f7"/><rect x="64" y="64" width="672" height="472" rx="18" fill="#ffffff" stroke="#dadce0"/><text x="400" y="305" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#45474d">${safe}</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
@@ -317,6 +519,83 @@ function parsePriceNum(item) {
   if (typeof item.price_num === "number" && item.price_num > 0) return item.price_num;
   const m = String(item.price_range || "").replace(/\./g, "").match(/\d+/);
   return m ? parseInt(m[0], 10) * (m[0].length <= 3 ? 1000 : 1) : 999999;
+}
+
+function buildProductCard(item, { priorityHigh = false } = {}) {
+  const buyUrl = safeUrl(item.final_url || item.affiliate_url || item.raw_shopee_url);
+  const detailUrl = `./p/${encodeURIComponent(item.slug)}.html`;
+  const imgSrc = item.image ? `./${item.image}` : fallbackImageSvg(item.title);
+  const score = (Number(item.score) || 8.8).toFixed(1);
+  const subs = getSubscores(item);
+  const firstPro = Array.isArray(item.pros) && item.pros[0] ? item.pros[0] : "";
+  const firstCon = Array.isArray(item.cons) && item.cons[0] ? item.cons[0] : "";
+
+  const imgAttrs = {
+    src: imgSrc,
+    alt: item.title,
+    width: "800",
+    height: "600",
+    decoding: "async"
+  };
+  if (priorityHigh) imgAttrs.fetchpriority = "high";
+  else imgAttrs.loading = "lazy";
+
+  const imgEl = el("img", imgAttrs);
+
+  const subRows = subs.map((s) =>
+    el("div", { class: "subscore-row" },
+      el("span", { class: "subscore-label" }, s.label),
+      el("progress", { class: "score-bar", max: "10", value: String(s.val), "aria-label": `${s.label} ${s.val} trên 10` }),
+      el("span", { class: "subscore-val num" }, Number(s.val).toFixed(1))
+    )
+  );
+
+  const verdictEl = (firstPro || firstCon)
+    ? el("details", { class: "quick-verdict" },
+        el("summary", {}, "Xem nhanh Ưu & Nhược điểm"),
+        el("div", { class: "quick-verdict-body" },
+          firstPro ? el("div", {}, el("strong", { class: "verdict-pro" }, "Ưu: "), firstPro) : null,
+          firstCon ? el("div", {}, el("strong", { class: "verdict-con" }, "Lưu ý: "), firstCon) : null
+        )
+      )
+    : null;
+
+  const ytBtn = item.youtube_url
+    ? el("a", { class: "btn btn-outline btn-sm", href: safeUrl(item.youtube_url), target: "_blank", rel: "noopener noreferrer" }, "Video 30s")
+    : null;
+
+  return el("article", { class: "product-card" },
+    el("a", { class: "card-media", href: detailUrl }, imgEl),
+    el("div", { class: "card-body" },
+      el("div", { class: "card-top-meta" },
+        el("span", {}, item.category),
+        el("span", { class: "score-tag num" }, `${score} / 10`)
+      ),
+      el("h3", { class: "card-title" },
+        el("a", { href: detailUrl }, item.title)
+      ),
+      el("p", { class: "card-summary" }, item.summary),
+      el("div", { class: "subscore-list" }, ...subRows),
+      verdictEl,
+      el("div", { class: "card-footer" },
+        el("div", { class: "card-price-row" },
+          el("span", { class: "card-price num" }, item.price_range)
+        ),
+        el("div", { class: "card-actions" },
+          el("a", { class: "btn btn-outline btn-sm", href: detailUrl }, "Chi tiết"),
+          ytBtn,
+          el("a", { class: "btn btn-buy btn-sm", href: buyUrl, target: "_blank", rel: "nofollow sponsored noopener noreferrer" }, "Xem giá Shopee")
+        )
+      )
+    )
+  );
+}
+
+function renderLatestEpisodes() {
+  const latestEl = document.getElementById("latest-episodes-grid");
+  if (!latestEl || !allProducts.length) return;
+  const topThree = allProducts.slice(0, 3);
+  latestEl.replaceChildren(...topThree.map((item) => buildProductCard(item, { priorityHigh: false })));
 }
 
 function resetFilters() {
@@ -337,7 +616,8 @@ function resetFilters() {
 function renderCatalog() {
   const tbody = document.getElementById("compare-tbody");
   const grid = document.getElementById("product-grid");
-  if (!tbody || !grid) return;
+  const countEl = document.getElementById("catalog-count");
+  if (!tbody && !grid) return;
 
   const q = searchQuery.trim().toLowerCase();
   let list = allProducts.filter((p) => {
@@ -355,116 +635,77 @@ function renderCatalog() {
     list = [...list].sort((a, b) => parsePriceNum(a) - parsePriceNum(b));
   }
 
+  if (countEl) {
+    countEl.textContent = `Hiển thị ${list.length} / ${allProducts.length} món đồ`;
+  }
+
   if (!list.length) {
-    const resetBtn = el("button", { class: "btn btn-primary btn-sm", type: "button" }, "Xem lại tất cả sản phẩm");
-    resetBtn.addEventListener("click", resetFilters);
-    grid.replaceChildren(
-      el("div", { class: "empty-state" },
-        el("p", {}, "Chưa có món đồ nào khớp với bộ lọc hiện tại."),
-        resetBtn
-      )
-    );
-    tbody.replaceChildren(
-      el("tr", {},
-        el("td", { colspan: "6" }, "Không tìm thấy kết quả phù hợp.")
-      )
-    );
+    if (grid) {
+      const resetBtn = el("button", { class: "btn btn-primary btn-sm", type: "button" }, "Xem lại tất cả sản phẩm");
+      resetBtn.addEventListener("click", resetFilters);
+      grid.replaceChildren(
+        el("div", { class: "empty-state" },
+          el("p", {}, "Chưa có món đồ nào khớp với bộ lọc hiện tại."),
+          resetBtn
+        )
+      );
+    }
+    if (tbody) {
+      tbody.replaceChildren(
+        el("tr", {},
+          el("td", { colspan: "6" }, "Không tìm thấy kết quả phù hợp.")
+        )
+      );
+    }
     return;
   }
 
-  const cardNodes = list.map((item) => {
-    const buyUrl = safeUrl(item.final_url || item.affiliate_url || item.raw_shopee_url);
-    const detailUrl = `./p/${encodeURIComponent(item.slug)}.html`;
-    const imgSrc = item.image ? `./${item.image}` : fallbackImageSvg(item.title);
-    const score = (Number(item.score) || 8.8).toFixed(1);
-    const subs = getSubscores(item);
-    const firstPro = Array.isArray(item.pros) && item.pros[0] ? item.pros[0] : "";
-    const firstCon = Array.isArray(item.cons) && item.cons[0] ? item.cons[0] : "";
-
-    const imgEl = el("img", {
-      src: imgSrc,
-      alt: item.title,
-      width: "800",
-      height: "600",
-      loading: "lazy",
-      decoding: "async"
-    });
-
-    const subRows = subs.map((s) =>
-      el("div", { class: "subscore-row" },
-        el("span", { class: "subscore-label" }, s.label),
-        el("progress", { class: "score-bar", max: "10", value: String(s.val), "aria-label": `${s.label} ${s.val} trên 10` }),
-        el("span", { class: "subscore-val num" }, Number(s.val).toFixed(1))
-      )
+  if (grid) {
+    const cardNodes = list.map((item, idx) =>
+      buildProductCard(item, {
+        priorityHigh: idx === 0 && item.slug === allProducts[0]?.slug
+      })
     );
+    grid.replaceChildren(...cardNodes);
+  }
 
-    const verdictEl = (firstPro || firstCon)
-      ? el("details", { class: "quick-verdict" },
-          el("summary", {}, "Xem nhanh Ưu & Nhược điểm"),
-          el("div", { class: "quick-verdict-body" },
-            firstPro ? el("div", {}, el("strong", { class: "verdict-pro" }, "Ưu: "), firstPro) : null,
-            firstCon ? el("div", {}, el("strong", { class: "verdict-con" }, "Lưu ý: "), firstCon) : null
-          )
-        )
-      : null;
+  if (tbody) {
+    const tableRows = list.map((item) => {
+      const buyUrl = safeUrl(item.final_url || item.affiliate_url || item.raw_shopee_url);
+      const detailUrl = `./p/${encodeURIComponent(item.slug)}.html`;
+      const score = (Number(item.score) || 8.8).toFixed(1);
+      const bestFor = item.best_for || item.badge || item.category;
 
-    const ytBtn = item.youtube_url
-      ? el("a", { class: "btn btn-outline btn-sm", href: safeUrl(item.youtube_url), target: "_blank", rel: "noopener noreferrer" }, "Video 30s")
-      : null;
-
-    return el("article", { class: "product-card" },
-      el("a", { class: "card-media", href: detailUrl }, imgEl),
-      el("div", { class: "card-body" },
-        el("div", { class: "card-top-meta" },
-          el("span", {}, item.category),
-          el("span", { class: "score-tag num" }, `${score} / 10`)
+      return el("tr", {},
+        el("th", { scope: "row" },
+          el("a", { class: "row-link", href: detailUrl }, item.title)
         ),
-        el("h3", { class: "card-title" },
-          el("a", { href: detailUrl }, item.title)
+        el("td", { dataset: { label: "Danh mục" } }, item.category),
+        el("td", { dataset: { label: "Phù hợp nhất cho" } }, bestFor),
+        el("td", { dataset: { label: "Điểm" } },
+          el("span", { class: "score-tag num" }, `${score}/10`)
         ),
-        el("p", { class: "card-summary" }, item.summary),
-        el("div", { class: "subscore-list" }, ...subRows),
-        verdictEl,
-        el("div", { class: "card-footer" },
-          el("div", { class: "card-price-row" },
-            el("span", { class: "card-price num" }, item.price_range)
-          ),
+        el("td", { class: "num", dataset: { label: "Khoảng giá" } }, item.price_range),
+        el("td", { dataset: { label: "Tham khảo" } },
           el("div", { class: "card-actions" },
             el("a", { class: "btn btn-outline btn-sm", href: detailUrl }, "Chi tiết"),
-            ytBtn,
-            el("a", { class: "btn btn-buy btn-sm", href: buyUrl, target: "_blank", rel: "nofollow sponsored noopener noreferrer" }, "Xem giá Shopee")
+            el("a", { class: "btn btn-buy btn-sm", href: buyUrl, target: "_blank", rel: "nofollow sponsored noopener noreferrer" }, "Xem giá")
           )
         )
-      )
-    );
-  });
-  grid.replaceChildren(...cardNodes);
-
-  const tableRows = list.map((item) => {
-    const buyUrl = safeUrl(item.final_url || item.affiliate_url || item.raw_shopee_url);
-    const detailUrl = `./p/${encodeURIComponent(item.slug)}.html`;
-    const score = (Number(item.score) || 8.8).toFixed(1);
-    const bestFor = item.best_for || item.badge || item.category;
-
-    return el("tr", {},
-      el("th", { scope: "row" },
-        el("a", { class: "row-link", href: detailUrl }, item.title)
-      ),
-      el("td", { dataset: { label: "Danh mục" } }, item.category),
-      el("td", { dataset: { label: "Phù hợp nhất cho" } }, bestFor),
-      el("td", { dataset: { label: "Điểm" } },
-        el("span", { class: "score-tag num" }, `${score}/10`)
-      ),
-      el("td", { class: "num", dataset: { label: "Khoảng giá" } }, item.price_range),
-      el("td", { dataset: { label: "Tham khảo" } },
-        el("a", { class: "btn btn-buy btn-sm", href: buyUrl, target: "_blank", rel: "nofollow sponsored noopener noreferrer" }, "Xem giá")
-      )
-    );
-  });
-  tbody.replaceChildren(...tableRows);
+      );
+    });
+    tbody.replaceChildren(...tableRows);
+  }
 }
 
 async function initProducts() {
+  const needsCatalog = Boolean(
+    document.getElementById("latest-episodes-grid") ||
+    document.getElementById("product-grid") ||
+    document.getElementById("compare-tbody")
+  );
+  if (!needsCatalog) return;
+
   try {
     const r = await fetch("./data/products_resolved.json", { cache: "no-store" });
     if (r.ok) allProducts = await r.json();
@@ -475,6 +716,8 @@ async function initProducts() {
       if (r2.ok) allProducts = await r2.json();
     } catch (_) {}
   }
+
+  renderLatestEpisodes();
 
   const cats = ["Tất cả", ...new Set(allProducts.map((p) => p.category))];
   const filterWrap = document.getElementById("category-filters");
@@ -535,45 +778,54 @@ async function initProducts() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  initHeroCanvas();
 
-  document.querySelectorAll("[data-grade-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const mode = btn.dataset.gradeTab;
-      document.querySelectorAll("[data-grade-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-      document.getElementById("panel-target")?.classList.toggle("hidden", mode !== "target");
-      document.getElementById("panel-gpa")?.classList.toggle("hidden", mode !== "gpa");
+  if (document.getElementById("grade-targets-grid")) {
+    document.querySelectorAll("[data-grade-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.gradeTab;
+        document.querySelectorAll("[data-grade-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("panel-target")?.classList.toggle("hidden", mode !== "target");
+        document.getElementById("panel-gpa")?.classList.toggle("hidden", mode !== "gpa");
+      });
     });
-  });
 
-  document.querySelectorAll(".preset-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      document.getElementById("w-cc").value = btn.dataset.wcc;
-      document.getElementById("w-gk").value = btn.dataset.wgk;
-      updateExamTargets();
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        const wccEl = document.getElementById("w-cc");
+        const wgkEl = document.getElementById("w-gk");
+        if (wccEl) wccEl.value = btn.dataset.wcc;
+        if (wgkEl) wgkEl.value = btn.dataset.wgk;
+        updateExamTargets();
+      });
     });
-  });
-  ["score-cc", "score-gk", "w-cc", "w-gk"].forEach((id) => {
-    document.getElementById(id)?.addEventListener("input", updateExamTargets);
-  });
-  updateExamTargets();
-  initGpaTool();
 
-  ["room-rent", "room-people", "elec-old", "elec-new", "elec-price", "room-service"].forEach((id) => {
-    document.getElementById(id)?.addEventListener("input", updateRoomBill);
-  });
-  updateRoomBill();
+    ["score-cc", "score-gk", "w-cc", "w-gk"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", updateExamTargets);
+    });
+    updateExamTargets();
+    initGpaTool();
+  }
 
-  document.getElementById("btn-copy-bill")?.addEventListener("click", async () => {
-    const status = document.getElementById("copy-status");
-    try {
-      await navigator.clipboard.writeText(lastBillText);
-      if (status) status.textContent = "Đã chép phiếu báo vào bộ nhớ tạm.";
-    } catch (_) {
-      if (status) status.textContent = "Không tự sao chép được, hãy kiểm tra quyền trình duyệt.";
-    }
-    setTimeout(() => { if (status) status.textContent = ""; }, 3000);
-  });
+  if (document.getElementById("room-breakdown")) {
+    loadRoomState();
+    ROOM_INPUT_IDS.forEach((id) => {
+      document.getElementById(id)?.addEventListener("input", updateRoomBill);
+    });
+    updateRoomBill();
+
+    document.getElementById("btn-copy-bill")?.addEventListener("click", async () => {
+      const status = document.getElementById("copy-status");
+      try {
+        await navigator.clipboard.writeText(lastBillText);
+        if (status) status.textContent = "Đã chép phiếu báo vào bộ nhớ tạm.";
+      } catch (_) {
+        if (status) status.textContent = "Không tự sao chép được, hãy kiểm tra quyền trình duyệt.";
+      }
+      setTimeout(() => { if (status) status.textContent = ""; }, 3000);
+    });
+  }
 
   initProducts();
 });

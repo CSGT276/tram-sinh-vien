@@ -28,12 +28,22 @@
         <span class="brand-mark">TS</span>
         <span>Trạm Sinh Viên</span>
       </a>
-      <nav class="nav-links" aria-label="Điều hướng chính">
-        <a href="../index.html#cong-cu">Công cụ</a>
-        <a href="../index.html#danh-gia">Chấm điểm đồ</a>
-        <a href="../index.html#bang-so-sanh">So sánh nhanh</a>
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <div class="nav-links">
+          <a href="../index.html">Trang chủ</a>
+          <a href="../cong-cu.html">Công cụ</a>
+          <a href="../cham-diem.html">Chấm điểm</a>
+          <a href="../so-sanh.html">So sánh</a>
+        </div>
       </nav>
-      <a class="btn btn-outline btn-sm" href="../index.html">Về trang chủ</a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Đổi chế độ sáng tối">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span id="theme-label">Giao diện tối</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -41,7 +51,7 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="../index.html">Trang chủ</a>
       <span>/</span>
-      <span>Góc học tập</span>
+      <a href="../cham-diem.html">Chấm điểm đồ</a>
       <span>/</span>
       <span class="breadcrumb-current">Chuột Không Dây Silent Học Thư Viện Dưới 200k</span>
     </nav>
@@ -138,10 +148,22 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong>Trạm Sinh Viên</strong> — Đánh giá độc lập cho sinh viên tại Hà Nội.</div>
-      <div>Liên kết mua sắm có thể là Affiliate giúp duy trì miễn phí toàn bộ công cụ học tập trên trang.</div>
+    <div class="container footer-grid">
+      <div>
+        <span class="footer-brand">Trạm Sinh Viên</span>
+        Sổ tay công cụ học tập miễn phí và đánh giá đồ giá mềm thực tế tại Hà Nội.
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Trang chủ giới thiệu</a>
+        <a href="../cong-cu.html">Công cụ GPA &amp; Phòng trọ</a>
+        <a href="../cham-diem.html">Chấm điểm đồ sinh viên</a>
+        <a href="../so-sanh.html">Bảng so sánh nhanh</a>
+      </div>
+      <div>
+        Một số liên kết mua sắm là liên kết tiếp thị liên kết (Affiliate) giúp duy trì miễn phí toàn bộ công cụ và bài viết trên trang.
+      </div>
     </div>
   </footer>
+  <script src="../app.js" defer></script>
 </body>
 </html>

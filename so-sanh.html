@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Bảng So Sánh Nhanh Đồ Sinh Viên | Trạm Sinh Viên</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <meta name="description" content="Ma trận đối chiếu nhanh điểm chấm, đối tượng phù hợp nhất và khoảng giá các món đồ học tập, phòng trọ giá sinh viên.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./theme-init.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-wrap" href="./index.html">
+        <span class="brand-mark">TS</span>
+        <span>Trạm Sinh Viên</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Điều hướng chính">
+        <div class="nav-links">
+          <a href="./index.html">Trang chủ</a>
+          <a href="./cong-cu.html">Công cụ</a>
+          <a href="./cham-diem.html">Chấm điểm</a>
+          <a href="./so-sanh.html" aria-current="page">So sánh</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Đổi chế độ sáng tối">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span id="theme-label">Giao diện tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Trang chủ</a>
+          <span>/</span>
+          <span class="breadcrumb-current">Bảng so sánh nhanh</span>
+        </nav>
+        <h1>Ma trận đối chiếu thông số &amp; khoảng giá</h1>
+        <p>Đặt tất cả món đồ sinh viên cạnh nhau để lọc nhanh theo ngân sách, điểm chấm và nhu cầu sử dụng.</p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="filter-toolbar">
+          <div class="filter-top-bar">
+            <div class="catalog-search-bar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input id="search-input" type="search" placeholder="Lọc nhanh trong bảng: bàn học, thư viện, dưới 200k..." aria-label="Tìm kiếm trong bảng so sánh">
+              <span class="kbd-hint">/</span>
+            </div>
+            <span id="catalog-count" class="catalog-meta-count" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="filter-row">
+            <div id="category-filters" class="chip-group" role="group" aria-label="Lọc theo danh mục"></div>
+            <select id="sort-select" class="sort-select" aria-label="Sắp xếp bảng so sánh">
+              <option value="featured">Sắp xếp: Đề xuất biên tập</option>
+              <option value="score">Sắp xếp: Điểm cao nhất</option>
+              <option value="price_asc">Sắp xếp: Giá thấp đến cao</option>
+            </select>
+          </div>
+
+          <div class="filter-row">
+            <div id="budget-filters" class="chip-group" role="group" aria-label="Lọc theo mức giá tối đa">
+              <span class="chip-group-label">Ngân sách:</span>
+              <button class="filter-chip budget-chip active" type="button" data-maxprice="0">Mọi mức giá</button>
+              <button class="filter-chip budget-chip" type="button" data-maxprice="100000">Từ dưới 100k</button>
+              <button class="filter-chip budget-chip" type="button" data-maxprice="150000">Từ dưới 150k</button>
+              <button class="filter-chip budget-chip" type="button" data-maxprice="250000">Từ dưới 250k</button>
+            </div>
+          </div>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
+          <table class="compare-table">
+            <caption id="compare-caption" class="sr-only">Bảng so sánh nhanh các món đồ học tập và phòng trọ sinh viên</caption>
+            <thead>
+              <tr>
+                <th scope="col">Sản phẩm</th>
+                <th scope="col">Danh mục</th>
+                <th scope="col">Phù hợp nhất cho</th>
+                <th scope="col">Điểm</th>
+                <th scope="col">Khoảng giá</th>
+                <th scope="col">Tham khảo</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="cross-link-band">
+          <div>
+            <h2>Cần xem điểm chi tiết từng tiêu chí và nhược điểm?</h2>
+            <p>Mở trang Chấm điểm đồ hoặc quay lại Công cụ học kỳ.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-outline btn-sm" href="./cong-cu.html">Mở Công cụ</a>
+            <a class="btn btn-primary btn-sm" href="./cham-diem.html">Xem Chấm điểm</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <span class="footer-brand">Trạm Sinh Viên</span>
+        Sổ tay công cụ học tập miễn phí và đánh giá đồ giá mềm thực tế tại Hà Nội.
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Trang chủ giới thiệu</a>
+        <a href="./cong-cu.html">Công cụ GPA &amp; Phòng trọ</a>
+        <a href="./cham-diem.html">Chấm điểm đồ sinh viên</a>
+      </div>
+      <div>
+        Một số liên kết mua sắm là liên kết tiếp thị liên kết (Affiliate) giúp duy trì miễn phí toàn bộ công cụ và bài viết trên trang.
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
