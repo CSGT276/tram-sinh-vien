@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://csgt276.github.io/tram-sinh-vien/sitemap.xml

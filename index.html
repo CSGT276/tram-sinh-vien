@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trạm Sinh Viên — Công Cụ Tính Điểm, Chia Tiền Trọ &amp; Đồ Setup Giá Mềm</title>
+  <meta name="description" content="Công cụ miễn phí cho sinh viên: tính điểm thi cuối kỳ cần đạt, chia tiền phòng trọ điện nước nhanh và so sánh đồ dùng học tập giá rẻ đáng mua.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./index.html">Trạm<span>SinhViên</span></a>
+      <nav class="nav-links">
+        <a href="#tools">Công cụ miễn phí</a>
+        <a href="#gear">Đồ chuẩn giá mềm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Công cụ hữu ích mỗi ngày &amp; Gợi ý đồ học tập giá sinh viên</h1>
+      <p>Tổng hợp các tiện ích chạy ngay trên trình duyệt không quảng cáo rác, kèm bảng đánh giá đồ dùng học tập, phòng trọ thực tế giúp tiết kiệm chi phí cuối tháng.</p>
+    </section>
+
+    <h2 id="tools" class="section-title">1. Tiện ích tính nhanh cho sinh viên</h2>
+    <section class="grid-2">
+      <div class="card">
+        <span class="badge">Học tập</span>
+        <h3>Tính điểm thi cuối kỳ cần đạt</h3>
+        <div class="form-row">
+          <label>Chuyên cần (hệ 10)<input id="score-cc" type="number" step="0.1" value="9"></label>
+          <label>% Chuyên cần<input id="w-cc" type="number" value="10"></label>
+        </div>
+        <div class="form-row">
+          <label>Giữa kỳ (hệ 10)<input id="score-gk" type="number" step="0.1" value="6.5"></label>
+          <label>% Giữa kỳ<input id="w-gk" type="number" value="30"></label>
+        </div>
+        <label>Mục tiêu tổng kết môn
+          <select id="target-grade">
+            <option value="4.0">4.0 (Qua môn - Điểm D)</option>
+            <option value="5.5" selected>5.5 (Khá an toàn - Điểm C)</option>
+            <option value="7.0">7.0 (Khá - Điểm B)</option>
+            <option value="8.5">8.5 (Giỏi - Điểm A)</option>
+          </select>
+        </label>
+        <button id="btn-calc-exam" type="button">Tính điểm cần thi</button>
+        <div id="exam-result" class="result-box">Nhập điểm của bạn rồi bấm tính.</div>
+      </div>
+
+      <div class="card">
+        <span class="badge">Phòng trọ</span>
+        <h3>Chia tiền phòng &amp; điện nước cuối tháng</h3>
+        <div class="form-row">
+          <label>Tiền phòng (VNĐ)<input id="room-rent" type="number" value="3000000"></label>
+          <label>Số người ở<input id="room-people" type="number" value="2" min="1"></label>
+        </div>
+        <div class="form-row">
+          <label>Số điện tiêu thụ (kWh)<input id="room-elec" type="number" value="110"></label>
+          <label>Giá điện (đ/số)<input id="elec-price" type="number" value="3800"></label>
+        </div>
+        <label>Tiền nước + rác + mạng (VNĐ)<input id="room-water" type="number" value="250000"></label>
+        <button id="btn-calc-room" type="button">Chia tiền ngay</button>
+        <div id="room-result" class="result-box">Nhập số tiền để tính phần mỗi người.</div>
+      </div>
+    </section>
+
+    <h2 id="gear" class="section-title">2. So sánh đồ học tập &amp; phòng trọ đáng mua</h2>
+    <section id="product-grid" class="grid-2"></section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Trạm Sinh Viên · Cập nhật tự động hàng ngày. Lưu ý: Một số liên kết mua sắm là liên kết tiếp thị liên kết (Affiliate) giúp duy trì miễn phí toàn bộ công cụ trên trang mà không làm tăng giá sản phẩm của bạn.
+    </div>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>
