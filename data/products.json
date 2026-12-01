@@ -8,9 +8,18 @@
     "price_num": 139000,
     "score": 9.0,
     "subscores": [
-      { "label": "An toàn chịu tải", "val": 9.2 },
-      { "label": "Độ gọn bàn học", "val": 9.1 },
-      { "label": "Đáng tiền / Giá", "val": 8.8 }
+      {
+        "label": "An toàn chịu tải",
+        "val": 9.2
+      },
+      {
+        "label": "Độ gọn bàn học",
+        "val": 9.1
+      },
+      {
+        "label": "Đáng tiền / Giá",
+        "val": 8.8
+      }
     ],
     "best_for": "Bàn học phòng trọ nhiều dây sạc rối",
     "badge": "Mới cập nhật",
@@ -42,14 +51,23 @@
     "price_num": 95000,
     "score": 9.1,
     "subscores": [
-      { "label": "Độ chắc chắn", "val": 9.3 },
-      { "label": "Hiệu quả tản nhiệt", "val": 9.0 },
-      { "label": "Đáng tiền / Giá", "val": 9.1 }
+      {
+        "label": "Độ chắc chắn",
+        "val": 9.3
+      },
+      {
+        "label": "Hiệu quả tản nhiệt",
+        "val": 9.0
+      },
+      {
+        "label": "Đáng tiền / Giá",
+        "val": 9.1
+      }
     ],
     "best_for": "Ngồi code và gõ báo cáo trên 3 tiếng/ngày",
     "badge": "Điểm cao nhất",
     "image": "assets/images/gia-do-laptop-nhom-tan-nhiet.webp",
-    "youtube_url": "",
+    "youtube_url": "https://youtube.com/shorts/xvTxwkU9H6Y",
     "pros": [
       "Hợp kim nhôm cứng cáp, khe thoáng tản nhiệt thụ động rất hiệu quả",
       "Gấp gọn bỏ vừa túi chống sốc mang lên thư viện hoặc quán cà phê",
@@ -76,9 +94,18 @@
     "price_num": 129000,
     "score": 8.9,
     "subscores": [
-      { "label": "Độ êm nút bấm", "val": 9.4 },
-      { "label": "Pin & Kết nối", "val": 8.7 },
-      { "label": "Đáng tiền / Giá", "val": 8.8 }
+      {
+        "label": "Độ êm nút bấm",
+        "val": 9.4
+      },
+      {
+        "label": "Pin & Kết nối",
+        "val": 8.7
+      },
+      {
+        "label": "Đáng tiền / Giá",
+        "val": 8.8
+      }
     ],
     "best_for": "Hay mang laptop lên thư viện và phòng tự học",
     "badge": "Phổ biến nhất",
@@ -110,9 +137,18 @@
     "price_num": 89000,
     "score": 8.7,
     "subscores": [
-      { "label": "Dịu mắt học khuya", "val": 8.8 },
-      { "label": "Tiết kiệm diện tích", "val": 9.2 },
-      { "label": "Đáng tiền / Giá", "val": 8.5 }
+      {
+        "label": "Dịu mắt học khuya",
+        "val": 8.8
+      },
+      {
+        "label": "Tiết kiệm diện tích",
+        "val": 9.2
+      },
+      {
+        "label": "Đáng tiền / Giá",
+        "val": 8.5
+      }
     ],
     "best_for": "Bàn học trọ nhỏ hẹp dưới 80cm",
     "badge": "Tiết kiệm chỗ",
@@ -144,9 +180,18 @@
     "price_num": 249000,
     "score": 8.6,
     "subscores": [
-      { "label": "Độ rõ giọng nói", "val": 8.9 },
-      { "label": "Thời lượng pin", "val": 8.8 },
-      { "label": "Cách âm xe buýt", "val": 8.2 }
+      {
+        "label": "Độ rõ giọng nói",
+        "val": 8.9
+      },
+      {
+        "label": "Thời lượng pin",
+        "val": 8.8
+      },
+      {
+        "label": "Cách âm xe buýt",
+        "val": 8.2
+      }
     ],
     "best_for": "Luyện nghe tiếng Anh và đi xe buýt mỗi ngày",
     "badge": "Đáng cân nhắc",
