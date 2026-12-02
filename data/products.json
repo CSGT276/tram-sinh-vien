@@ -1,5 +1,134 @@
 [
   {
+    "slug": "chuot-khong-day-silent-hoc-thu-vien",
+    "category": "Góc học tập",
+    "title": "Chuột Không Dây Silent Acer 2.4G Công Thái Học Chính Hãng",
+    "summary": "Nút bấm im lặng giảm hơn 90% tiếng click, dáng công thái học đen nhám ôm tay kèm đầu thu USB gọn nhẹ và chế độ tự ngủ tiết kiệm pin.",
+    "price_range": "149.000đ – 214.000đ",
+    "price_num": 149000,
+    "score": 9.1,
+    "subscores": [
+      {
+        "label": "Độ êm nút bấm",
+        "val": 9.4
+      },
+      {
+        "label": "Độ bền hãng Acer",
+        "val": 9.2
+      },
+      {
+        "label": "Đáng tiền / Giá",
+        "val": 8.8
+      }
+    ],
+    "best_for": "Học thư viện, phòng tự học và làm việc văn phòng yên tĩnh",
+    "badge": "Shopee Mall · 9k+ bán",
+    "image": "assets/images/chuot-khong-day-silent-hoc-thu-vien.webp",
+    "youtube_url": "",
+    "pros": [
+      "Switch Silent giảm hơn 90% tiếng click, bấm sát cạnh bạn cùng bàn không sợ làm phiền",
+      "Hàng chính hãng Shopee Mall (đánh giá 4.9★, đã bán hơn 9.000 chiếc), bảo hành 12 tháng",
+      "Chỉnh nhanh DPI ngay trên lưng chuột và tự động chuyển chế độ ngủ tiết kiệm pin"
+    ],
+    "cons": [
+      "Không phù hợp chơi game FPS cạnh tranh tốc độ cao cần tần số quét chuyên dụng",
+      "Bản tiêu chuẩn dùng đầu thu USB-A (nếu muốn dùng thêm Bluetooth cần chọn đúng phân loại M401)"
+    ],
+    "specs": {
+      "Thương hiệu": "Acer Gadget Chính Hãng",
+      "Kết nối": "USB 2.4GHz / Phân loại Bluetooth",
+      "Độ ồn nút bấm": "Silent im lặng dưới 30dB"
+    },
+    "raw_shopee_url": "https://s.shopee.vn/9pgLZeUfGE",
+    "affiliate_url": "https://s.shopee.vn/9pgLZeUfGE"
+  },
+  {
+    "slug": "sac-du-phong-trong-suot-30000mah-225w",
+    "category": "Phòng trọ",
+    "title": "Sạc Dự Phòng Trong Suốt 30000mAh Sạc Nhanh 22.5W & PD 20W Màn Hình LED",
+    "summary": "Vỏ trong suốt lộ mạch hiện đại, dung lượng lớn 20.000–30.000mAh kèm màn hình báo % pin chính xác và cổng sạc nhanh 22.5W / PD 20W đi học cả ngày.",
+    "price_range": "225.000đ – 350.000đ",
+    "price_num": 225000,
+    "score": 8.9,
+    "subscores": [
+      {
+        "label": "Dung lượng pin",
+        "val": 9.3
+      },
+      {
+        "label": "Sạc nhanh 22.5W",
+        "val": 8.9
+      },
+      {
+        "label": "Đáng tiền / Giá",
+        "val": 8.6
+      }
+    ],
+    "best_for": "Đi học giảng đường cả ngày, xe buýt và dự phòng mất điện phòng trọ",
+    "badge": "Đã bán 600k+",
+    "image": "assets/images/sac-du-phong-trong-suot-30000mah-225w.webp",
+    "youtube_url": "",
+    "pros": [
+      "Hỗ trợ sạc nhanh hai chiều PD 20W & 22.5W kèm đầu cáp tiện lợi không lo quên dây ở nhà",
+      "Màn hình LED kỹ thuật số báo chính xác phần trăm pin còn lại thay vì 4 vạch đèn đoán mò",
+      "Thiết kế vỏ trong suốt lộ bảng mạch vàng-đen bắt mắt kèm dây quai xách gọn gàng"
+    ],
+    "cons": [
+      "Bản 30.000mAh cầm khá đầm và dày hơn dòng 10.000mAh bỏ túi quần",
+      "Nên xả-sạc đầy 2–3 chu kỳ đầu để màn hình LED hiệu chuẩn phần trăm pin chính xác nhất"
+    ],
+    "specs": {
+      "Dung lượng": "10.000mAh / 20.000mAh / 30.000mAh",
+      "Công suất sạc nhanh": "22.5W SuperCharge & PD 20W",
+      "Tiện ích": "Màn hình LED % pin + Dây quai xách"
+    },
+    "raw_shopee_url": "https://s.shopee.vn/3VmI2Bn1fN",
+    "affiliate_url": "https://s.shopee.vn/3VmI2Bn1fN"
+  },
+  {
+    "slug": "cot-gung-tram-tra-ngam-chan-mua-lanh",
+    "category": "Chăm sóc mùa lạnh",
+    "title": "Cốt Gừng Tràm Trà Không Bã Cỏ Lành 500ml Ngâm Chân Giữ Ấm Mùa Lạnh",
+    "summary": "Chiết xuất cốt gừng sẻ và tràm trà lọc sạch không bã, pha nhanh vào chậu nước ấm ngâm chân 15 phút buổi tối giúp ấm cơ thể, đỡ lạnh cóng và dễ ngủ sâu.",
+    "price_range": "86.000đ – 169.000đ",
+    "price_num": 86000,
+    "score": 9.2,
+    "subscores": [
+      {
+        "label": "Độ ấm & Thư giãn",
+        "val": 9.5
+      },
+      {
+        "label": "Tiện lợi không bã",
+        "val": 9.3
+      },
+      {
+        "label": "Đáng tiền / Giá",
+        "val": 9.0
+      }
+    ],
+    "best_for": "Sinh viên thức khuya lạnh bàn chân, mùa trở gió dễ nhiễm lạnh khó ngủ",
+    "badge": "Shopee Mall · 20k+ bán",
+    "image": "assets/images/cot-gung-tram-tra-ngam-chan-mua-lanh.webp",
+    "youtube_url": "",
+    "pros": [
+      "Cốt gừng lọc sạch không bã, chỉ cần đổ 15–20ml vào nước ấm là dùng ngay, không tốn công đập đun gừng ở phòng trọ",
+      "Kết hợp tinh chất gừng ấm và tràm trà dịu nhẹ, ngâm chân trước khi ngủ ấm người rất nhanh",
+      "Gian hàng chính hãng Shopee Mall (đánh giá 4.9★, hơn 20.000 lượt bán), chai 500ml dùng được cả tháng"
+    ],
+    "cons": [
+      "Là cốt thảo mộc giữ ấm hỗ trợ thư giãn cơ thể, không phải thuốc điều trị bệnh cảm cúm",
+      "Chỉ pha với nước ấm khoảng 40°C và tránh ngâm khi bàn chân đang có vết trầy xước hở"
+    ],
+    "specs": {
+      "Dung tích": "Chai 500ml / 1000ml (Không bã)",
+      "Thành phần chính": "Cốt gừng tươi + Tinh dầu tràm trà",
+      "Cách dùng": "Pha 15–25ml với chậu nước ấm ~40°C ngâm 15 phút"
+    },
+    "raw_shopee_url": "https://s.shopee.vn/6q2k0RtW1x",
+    "affiliate_url": "https://s.shopee.vn/6q2k0RtW1x"
+  },
+  {
     "slug": "o-cam-dien-da-nang-usb-type-c-phong-tro",
     "category": "Phòng trọ",
     "title": "Ổ Cắm Điện Đa Năng Có Cổng USB & Type-C Cho Bàn Học Phòng Trọ",
@@ -22,7 +151,7 @@
       }
     ],
     "best_for": "Bàn học phòng trọ nhiều dây sạc rối",
-    "badge": "Mới cập nhật",
+    "badge": "Gọn bàn học",
     "image": "assets/images/o-cam-dien-da-nang-usb-type-c-phong-tro.webp",
     "youtube_url": "https://youtube.com/shorts/HNBYAbQ7-So",
     "pros": [
@@ -65,7 +194,7 @@
       }
     ],
     "best_for": "Ngồi code và gõ báo cáo trên 3 tiếng/ngày",
-    "badge": "Điểm cao nhất",
+    "badge": "Đỡ mỏi cổ gáy",
     "image": "assets/images/gia-do-laptop-nhom-tan-nhiet.webp",
     "youtube_url": "https://youtube.com/shorts/xvTxwkU9H6Y",
     "pros": [
@@ -83,49 +212,6 @@
       "Tương thích": "Laptop 11 – 17 inch"
     },
     "raw_shopee_url": "https://shopee.vn/search?keyword=gia+do+laptop+nhom",
-    "affiliate_url": ""
-  },
-  {
-    "slug": "chuot-khong-day-silent-hoc-thu-vien",
-    "category": "Góc học tập",
-    "title": "Chuột Không Dây Silent Học Thư Viện Dưới 200k",
-    "summary": "Nút bấm êm gần như không phát ra tiếng click, kết nối kép Bluetooth và USB tiện mang ra thư viện hoặc phòng tự học yên tĩnh.",
-    "price_range": "129.000đ – 249.000đ",
-    "price_num": 129000,
-    "score": 8.9,
-    "subscores": [
-      {
-        "label": "Độ êm nút bấm",
-        "val": 9.4
-      },
-      {
-        "label": "Pin & Kết nối",
-        "val": 8.7
-      },
-      {
-        "label": "Đáng tiền / Giá",
-        "val": 8.8
-      }
-    ],
-    "best_for": "Hay mang laptop lên thư viện và phòng tự học",
-    "badge": "Phổ biến nhất",
-    "image": "assets/images/chuot-khong-day-silent-hoc-thu-vien.webp",
-    "youtube_url": "",
-    "pros": [
-      "Switch Silent giảm hơn 90% tiếng click, không làm phiền người ngồi cạnh",
-      "Kết nối kép Bluetooth + đầu thu USB 2.4GHz tiện chuyển qua lại giữa các máy",
-      "Trọng lượng nhẹ, form ôm tay dễ làm quen"
-    ],
-    "cons": [
-      "Không phù hợp chơi game FPS cần độ phản hồi cực nhanh",
-      "Đa số mẫu giá mềm dùng pin AA rời thay vì pin sạc Type-C"
-    ],
-    "specs": {
-      "Kết nối": "2.4GHz + Bluetooth 5.1",
-      "Độ nhạy DPI": "800 / 1200 / 1600 DPI",
-      "Độ ồn": "Silent dưới 30dB"
-    },
-    "raw_shopee_url": "https://shopee.vn/search?keyword=chuot+khong+day+silent",
     "affiliate_url": ""
   },
   {
